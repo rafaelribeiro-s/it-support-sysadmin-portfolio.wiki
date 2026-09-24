@@ -46,8 +46,8 @@ Sarah **does not** require:
 ---
 
 ## 📩 Help Desk Ticket Description (Original Request)
-**Ticket:** ``INC-804291``
-**Subject:** New Employee Onboarding — Sarah Jenkins
+* **Ticket:** ``INC-804291``
+* **Subject:** New Employee Onboarding — Sarah Jenkins
 
 Request:
 > HR Operations has requested the provisioning of a Windows workstation for Sarah Jenkins, a new Senior Digital Marketing Specialist joining the Marketing & Growth department.
