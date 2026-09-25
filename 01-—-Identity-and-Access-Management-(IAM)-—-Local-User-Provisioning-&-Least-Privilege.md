@@ -77,9 +77,22 @@ The following objectives must be completed:
 ---
 
 ## 🧪 Lab Environment
-* **Virtualization Platform:** Oracle VirtualBox
-* **Guest Operating System:** Windows 11 Enterprise
-* **Workstation Name:** ``NX-WS-MKT04``
+The lab was implemented using a virtualized Windows 11 Enterprise Evaluation workstation.
+
+| **Component** | **Configuration** |
+|:---:|:---:|
+| Virtualization Platform | Oracle VirtualBox |
+| Guest Operating System | Windows 11 Enterprise Evaluation 25H2 |
+| Architecture | x64 |
+| CPU | 4 vCPUs |
+| Memory | 8 GB |
+| Storage | 80 GB VDI|
+| Firmware | UEFI |
+| Secure Boot | Enabled |
+| TPM | 2.0 |
+| Network | NAT|
+| Workstation name | ``NX-WS-MKT04`` |
+| Administrative Account | ``NexaAdmin`` |
 
 ---
 
