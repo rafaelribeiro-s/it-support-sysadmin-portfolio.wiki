@@ -83,6 +83,50 @@ The following objectives must be completed:
 
 ---
 
+## Step - By - Step
+
+### Step 1: Create a standard user account. 
+
+1. Open **Start** > **Settings** > **Accounts** > **Other Users**
+
+<img width="800" height="632" alt="image-01" src="https://github.com/user-attachments/assets/ad61604a-64ad-437b-98d5-f36c01a2f45a" />
+
+2. Select **Add another user** > **Add account**.
+
+<img width="459" height="150" alt="image-02" src="https://github.com/user-attachments/assets/1ab1f978-2741-4e5a-8baa-c5e5c98c96a2" />
+
+3. Select **I don't have this person's sign-in information**.
+
+<img width="440" height="392" alt="image-03" src="https://github.com/user-attachments/assets/f5f712f3-6391-486a-8871-13f10a401432" />
+
+4. Select **Add a user without a Microsoft account**.
+
+<img width="440" height="338" alt="image-04" src="https://github.com/user-attachments/assets/f8460be6-3305-4317-93cc-f80c5b1c3bcc" />
+
+5. Enter a username and create a strong password. It's a good idea to use a password manager.
+
+<img width="776" height="684" alt="image-05" src="https://github.com/user-attachments/assets/3ffbcb33-6d42-4532-9181-539f71c5072a" />
+
+6. Click **Next** and complete all additional prompts.
+
+### Step 2: Set user account permissions
+
+1. Go back to **Settings** > **Accounts** > **Other Users**.
+
+2. Locate the newly created account in the "Other Users" section and select it.
+
+3. Select **Change Account Type**.
+
+<img width="458" height="325" alt="image-06" src="https://github.com/user-attachments/assets/887d4608-d5e8-4375-a558-7199af3b51ee" />
+
+4. Under **Account Type**, select **Standard User** from the drop-down menu.
+
+5. Select **OK** to confirm.
+
+<img width="550" height="279" alt="Standard User account validation" src="https://github.com/user-attachments/assets/9a68d389-1332-4442-a0e4-05e706122d55" />
+
+---
+
 ## 🔧 Implementation
 
 ### 1. Workstation Identity
@@ -231,24 +275,51 @@ Camera, microphone, and other application permissions were reviewed separately a
 
 ---
 
-### Step - By - Step
+## 🛠️ Troubleshooting
 
-Step 1: Create a standard user account. 
+### UEFI Boot Issue
 
-1. Open **Start** > **Settings** > **Accounts** > **Other Users**
+**Issue:** The virtual machine initially returned to the UEFI firmware interface instead of starting Windows Setup.
 
-<img width="800" height="632" alt="image-01" src="https://github.com/user-attachments/assets/ad61604a-64ad-437b-98d5-f36c01a2f45a" />
+**Cause:** The Windows installation ISO was not being booted from the optical device.
 
-2. Select **Add another user** > **Add account**.
+**Resolution:** The Windows 11 Enterprise ISO was selected as the optical boot media and configured as the appropriate boot device.
 
-<img width="459" height="150" alt="image-02" src="https://github.com/user-attachments/assets/1ab1f978-2741-4e5a-8baa-c5e5c98c96a2" />
+**Result:** Windows Setup started successfully.
 
-3. Select **I don't have this person's sign-in information**.
+---
 
-<img width="440" height="392" alt="image-03" src="https://github.com/user-attachments/assets/f5f712f3-6391-486a-8871-13f10a401432" />
+### Default Hostname
 
-4. Select **Add a user without a Microsoft account**.
+**Issue:** Windows generated the default computer name ``DESKTOP-UPMUHL4`` during installation.
 
+**Requirement:** The workstation needed to follow the simulated enterprise naming convention ``NX-WS-MKT04``.
 
+**Resolution:** The computer name was changed through Windows Settings.
 
-5. Enter a username and create a strong password. It's a good idea to use a password manager.
+**Result:** The hostname was validated using the ``hostname`` command and returned ``NX-WS-MKT04.``
+
+---
+
+## 🧠 Lessons Learned
+
+This lab reinforced several practical concepts related to endpoint identity and access management:
+
+* User account type and group membership should be validated independently rather than relying only on the graphical interface.
+* Standard user accounts provide a clear separation between normal employee activity and administrative operations.
+* Administrative privileges should be granted only when required.
+* Privacy settings should be reviewed according to business requirements rather than applying unnecessary blanket restrictions.
+* Technical evidence should demonstrate the actual configuration and validation performed.
+* Troubleshooting should be documented as part of the implementation process.
+
+---
+
+## ✅ Final Result
+
+The lab successfully demonstrated local Windows identity provisioning and endpoint-level privilege management for a simulated enterprise employee.
+
+The ``s.jenkins`` account was provisioned as a Standard User, validated as a member of the local ``Users`` group, and confirmed as absent from the local ``Administrators`` group.
+
+Administrative privilege boundaries were additionally validated through Windows administrative behavior, while Windows Privacy & Security settings were reviewed as part of the endpoint configuration process.
+
+The resulting workstation configuration provides a practical demonstration of least-privilege implementation, account validation, privacy review, troubleshooting, and technical evidence collection in a Windows endpoint environment.
