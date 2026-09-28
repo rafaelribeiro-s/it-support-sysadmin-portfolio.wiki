@@ -155,7 +155,9 @@ The final hostname was validated using:
 
 Expected result:
 
+```text
 NX-WS-MKT04
+```
 
 **Evidence:**
 
@@ -234,8 +236,9 @@ This provides direct evidence that the simulated employee account was not grante
 
 ### 7. Security Validation
 The logged-in user identity was validated using:
-
+```cmd
 whoami
+```
 
 This command was used to confirm the Windows identity associated with the current session.
 
@@ -247,8 +250,9 @@ This command was used to confirm the Windows identity associated with the curren
 
 ### 8. Security Group Context
 The security group context of the logged-in account was inspected using:
-
+```cmd
 whoami /groups
+```
 
 This provided an additional command-line validation of the security groups associated with the user session.
 
