@@ -76,7 +76,40 @@ The following objectives must be completed:
 
 ---
 
+## 🧪 Lab Environment
 
+The endpoint security control was implemented and validated on virtualized Windows workstation representing a corporate Finance Operations endpoint.
+
+| **Component** | **Configuration** |
+|:---:|:---:|
+| Virtualization Platform | Oracle VirtualBox |
+| Guest Operating System | Windows 11 Enterprise |
+| Architecture | x64 |
+| CPU | 4 vCPUs |
+| Memory | 8 GB |
+| Storage | 80 GB VDI |
+| Firmware | UEFI |
+| Secure Boot | Enabled |
+| TPM | 2.0 |
+| Network | NAT |
+| Workstation Name | `NX-WS-FIN02`
+| Test User | `d.carter`
+| User Role | `Standar User`
+| Administrative Account | `NexaAdmin`
+
+### Test Scope
+
+The laboratory focuses specifically on **endpoint session security and automatic inactivity protection.**
+
+The test environment was intentionally isolated within a virtual machine to allow the security configuration to be implemented and validated without affecting a production workstation.
+
+The following controls were within the scope of this lab:
+
+* Automatic screen saver activation after one minute of inactivity.
+* Authentication requirement when resuming the protected session.
+* Preservation of the existing user session after successful authentication.
+* Validation of the test user's administrative privilege boundary.
+* Collection of configuration and behavioral evidence.
 
 ---
 
