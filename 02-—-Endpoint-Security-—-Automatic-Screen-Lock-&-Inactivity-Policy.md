@@ -76,6 +76,10 @@ The following objectives must be completed:
 
 ---
 
+
+
+---
+
 ## EV-01 — Workstation and User Identity
 
 The workstation identity and active user session were validated using Command Prompt.
@@ -202,7 +206,7 @@ After the inactivity timeout elapsed, the workstation automatically activated th
 
 This confirmed that the configured inactivity timeout was being enforced through actual workstation behavior.
 
-<img width="858" height="705" alt="08-automatic-screen-saver-activation" src="https://github.com/user-attachments/assets/fecf4579-26b2-42ab-b0fd-72d930119338" />
+<img width="858" height="705" alt="08-automatic-screen-saver-activation" src="https://github.com/user-attachments/assets/70941763-6dd7-4d73-bf42-ebc69a4a9a27" />
 
 **Expected Result:** The screen saver should activate automatically after one minute of inactivity.
 
@@ -218,11 +222,11 @@ Windows displayed the `d.carter` user profile and requested a password before al
 
 This confirmed that the workstation did not return directly to the active desktop and that authentication was required after the inactivity protection was triggered.
 
-<img width="858" height="705" alt="09-authentication-required-on-resume" src="https://github.com/user-attachments/assets/1b0f6b1f-3567-4073-bc3e-19a8d6ee22f8" />
+<img width="858" height="705" alt="09-authentication-required-on-resume" src="https://github.com/user-attachments/assets/c545c055-272f-4024-9c6d-16a22e85a539" />
 
-<img width="858" height="705" alt="09-authentication-required-on-resume-1" src="https://github.com/user-attachments/assets/ff2ff78f-45de-489c-933c-efb66ddda43b" />
+<img width="858" height="705" alt="09-authentication-required-on-resume-1" src="https://github.com/user-attachments/assets/75b275da-d3f1-42c8-9a03-0e4fdd15ff6c" />
 
-<img width="858" height="705" alt="09-authentication-required-on-resume-2" src="https://github.com/user-attachments/assets/a902f8d2-1bb2-4f34-b99e-42ae8269289e" />
+<img width="858" height="705" alt="09-authentication-required-on-resume-2" src="https://github.com/user-attachments/assets/605f3c58-283c-42ff-9bd9-32c8dfb342d7" />
 
 **Expected Result:** User authentication should be required, before the existing session can be accessed.
 
@@ -238,6 +242,8 @@ The session was restored without starting a new user session.
 
 This confirmed that the configured control protected the unattended workstation while preserving the existing user session after successful authentication.
 
+<img width="858" height="705" alt="10-user-session-restored" src="https://github.com/user-attachments/assets/87053c60-7f15-4e79-90a6-6d3d6e8e9c0f" />
+
 **Expected Result:** Successful authentication should restore the existing user session.
 
 **Observed Result:** The `d.carter` session was successfully restored after authentication.
@@ -250,16 +256,179 @@ This confirmed that the configured control protected the unattended workstation 
 
 The configured endpoint security control was validated through a controlled inactivity test on workstation `NX-WS-FIN02`.
 
-The validation focused on confirming both the configuration state and the actual security behavior of the workstation.
+Validation covered both the configured security settings and the workstation's observed behavior.
 
-### 1. Screen Saver Configuration Validation
+### 1. Configuration Validation
 
-The workstation was configured with the following settings:
+The following screen saver security settings were configured:
 
 * **Screen saver:** `Blank`
-* **Wait:** `1 minute`
-* **On resume, display logon screen:** Enabled
+* **Inactivity timeout:** `1 minute`
+* **Authentication on resume:** Enabled
 
-The configuration was saved successfully before performing the behaviorial test.
+The configuration was saved successfully before the behavioral test was performed.
 
-**Evidence**:
+**Evidence:** `EV-07 — Automatic Screen Lock Configuration`
+
+**Validation Result:** `PASS`
+
+---
+
+### 2. Automatic Protection Test
+
+The workstation was left inactive for the configured one-minute period.
+
+After the timeout elapsed, the `Blank` screen saver activated automatically.
+
+This confirmed that the configured inactivity timeout was being enforced by the workstation.
+
+**Expected Result:** The screen saver should activate automatically after one minute of inactivity.
+
+**Observed Result:** The `Blank` screen saver activated automatically after the configured inactivity period.
+
+**Evidence:** `EV-08 — Automatic Screen Saver Activation`
+
+**Validation Result:** `PASS`
+
+---
+
+### 3. Authentication Boundary Validation
+
+After the screen saver was activated, the workstation was accessed using the Enter key.
+
+Windows displayed the `d.carter` user profile and requested password authentication before allowing access to the existing session.
+
+This confirmed that the workstation did not return directly to the active desktop without authentication.
+
+**Expected Result:** Authentication should be required before the existing user session can be accessed.
+
+**Observed Result:** Windows displayed the d.carter authentication prompt and required a password.
+
+**Evidence:** `EV-09 — Authentication Required on Resume`
+
+**Validation Result:** `PASS`
+
+---
+
+### 4. Session Recovery Validation
+
+The `d.carter` password was entered successfully.
+
+Windows returned to the existing user session without requiring a new session to be started.
+
+This confirmed that the inactivity control protected the unattended workstation while preserving the existing user session after successful authentication.
+
+**Expected Result:** Successful authentication should restore the existing user session.
+
+**Observed Result:** The `d.carter` session was successfully restored after authentication.
+
+**Evidence:** `EV-10 — Existing User Session Restored`
+
+**Validation Result:** `PASS`
+
+---
+
+## Security Validation Summary
+
+The complete endpoint security control was successfully validated:
+
+```text
+User inactivity
+      ↓
+1-minute timeout
+      ↓
+Blank screen saver activated
+      ↓
+User interaction
+      ↓
+Authentication required
+      ↓
+d.carter authentication
+      ↓
+Existing session restored
+```
+
+The observed workstation behavior matched the configured endpoint security requirement for protecting an unattended Windows session.
+
+---
+
+## 🛠️ Troubleshooting
+
+### Screen Saver Configuration Initially Disabled
+
+**Issue:**
+The Screen Saver Settings interface initially displayed `None` as the selected screen saver. The `Settings`, `Preview`, and `Wait` controls were unavailable, and **On resume, display logon screen** was not enabled.
+
+**Initial State:**
+
+* Screen saver: `None`
+* Settings: Disabled
+* Preview: Disabled
+* Wait: Disabled
+* On resume, display logon screen: Disabled
+
+**Investigation:**
+The configuration was reviewed before implementing the endpoint security control to establish the workstation's baseline state.
+
+**Resolution:**
+A screen saver was selected and configured with the required security parameters:
+
+* Screen saver: `Blank`
+* Wait: `1 minute`
+* On resume, display logon screen: Enabled
+
+The configuration was then saved and validated through an actual inactivity test.
+
+**Result:**
+The workstation successfully activated the screen saver after one minute of inactivity and required authentication before restoring access to the existing user session.
+
+**Related Evidence:**
+`EV-06`, `EV-07`, `EV-08`, `EV-09`, `EV-10`
+
+**Resolution Status:** `RESOLVED`
+
+---
+
+## 🧠 Lessons Learned
+
+This lab reinforced several practical concepts related to endpoint security and workstation session protection:
+
+* **Automatic inactivity controls** reduce the exposure of an unattended workstation by preventing direct access to an active user session after the configured timeout.
+* **Authentication on resume** is an essential part of the control. Activating a screen saver alone does not necessarily provide the same protection as requiring authentication when the session is resumed.
+* **Configuration validation and behavioral validation** should both be performed. Reviewing the configuration confirms the intended settings, while an actual inactivity test confirms that Windows enforces the expected behavior.
+* **Baseline evidence** is useful for demonstrating the configuration state before a security control is implemented.
+* **User privilege** context matters when performing endpoint security validation. The d.carter account was confirmed as a non-administrative user before the inactivity test.
+* **Technical documentation should connect configuration to business requirements**. In this scenario, the one-minute inactivity requirement was derived from the simulated Finance Operations security policy for unattended workstations.
+* **Security controls should be validated through observable results**. The successful activation of the screen saver, authentication prompt, and restoration of the existing session provided direct evidence that the control was functioning as configured.
+
+---
+
+## ✅ Final Result
+
+The endpoint security configuration for workstation `NX-WS-FIN02` was successfully implemented and validated.
+
+The workstation was configured to activate a `Blank` screen saver after one minute of inactivity and to require authentication when the session was resumed.
+
+The validation process confirmed that:
+
+* The `d.carter` test account was not a member of the local `Administrators` group.
+* The configured one-minute inactivity timeout was enforced.
+* The screen saver activated automatically after the workstation remained inactive.
+* Windows required authentication before allowing access to the existing session.
+* Successful authentication restored the existing `d.carter` session without starting a new session.
+* Configuration and behavioral evidence was collected throughout the implementation.
+* The initial configuration state and the final security state were both documented.
+
+### Control Outcome
+
+| **Control** | **Requirement** | **Result** |
+|:---:|:---:|:---:|
+| Inactivity Protection | Activate after 1 minute | `PASS` |
+| Authentication on Resume | Require user authentication | `PASS` |
+| Session Preservation | Restore existing user session | `PASS` |
+| Administrative Boundary | Test account not in `Administrators` | `PASS` |
+| Evidence Collection | Configuration and behavior documented | `PASS` |
+
+### Overall Lab Status: `COMPLETED`
+
+The lab demonstrates a practical endpoint security control for protecting an unattended Windows workstation and provides configuration, testing, troubleshooting, and validation evidence for the simulated enterprise environment.
