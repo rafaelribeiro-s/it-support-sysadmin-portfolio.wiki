@@ -342,6 +342,85 @@ This screening was treated as an additional security check rather than as a repl
 
 **Evidence File:**
 
-
+<img width="858" height="600" alt="09-virustotal-security-screening" src="https://github.com/user-attachments/assets/b4ffc8d2-d0d2-48c1-a582-c3c8d9d803ea" />
 
 **Validation Result:** `PASS — 0/69 detections reported`
+
+---
+
+## EV-11 — Installation Scope Selection
+
+The `gimp-3.2.6-setup.exe` installer was launched from the Downloads folder.
+
+The setup wizard displayed two installation scope options:
+
+```text
+Install for me only (recommended)
+Install for all users
+```
+
+The `Install for me only (recommended)` option was selected.
+
+This was appropriate for the simulated deployment because the requested application was being installed for the specific user `o.bennett`, who does not have local administrative privileges.
+
+**Evidence File:**
+
+<img width="350" height="254" alt="10-installation-scope-selection" src="https://github.com/user-attachments/assets/47787528-ae7b-4281-89b5-6048da0e435d" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-12 — Controlled Installation Options
+
+After selecting the per-user installation scope, the GIMP setup wizard displayed:
+
+```text
+Customize
+Install
+Cancel
+```
+
+The `Customize` option was selected so that the installation configuration could be reviewed before installation.
+
+This avoided immediately accepting the installation without reviewing the available configuration options.
+
+**Evidence File:**
+
+<img width="580" height="445" alt="11-customize-installation" src="https://github.com/user-attachments/assets/7325b5d4-07b3-490c-8801-5c13534cccdb" />
+
+**Validation Result*:*`PASS`
+
+---
+
+## EV-13 — License Agreement Review
+
+The GIMP setup wizard displayed the License Agreement.
+
+The license information was reviewed and the setup process was continued using `Next`.
+
+**Evidence File:**
+
+<img width="580" height="445" alt="12-license-agreement" src="https://github.com/user-attachments/assets/44aed534-0aa3-4ea3-a348-3af8251859f8" />
+
+**Validation Result:** `DOCUMENTED`
+
+---
+
+## EV-14 — Installation Directory
+
+The setup wizard displayed the destination directory:
+
+```text
+C:\Users\o.bennett\AppData\Local\Programs\GIMP 3
+```
+
+The default per-user installation directory was retained.
+
+This location is within the `o.bennett` user profile and is consistent with the previously selected `Install for me only` installation scope.
+
+**Evidence File:**
+
+<img width="580" height="445" alt="13-installation-directory" src="https://github.com/user-attachments/assets/23fb11a3-31e8-486d-8979-31ee4098f897" />
+
+**Validation Result:** `PASS`
