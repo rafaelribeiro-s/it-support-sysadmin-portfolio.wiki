@@ -107,7 +107,7 @@ The endpoint security control was implemented and validated on a virtualized Win
 | Network | NAT |
 | Workstation Name | `NX-WS-CRT03`
 | Test User | `o.bennett` |
-| User Role | `Standar User` |
+| User Role | `Standard User` |
 | Administrative Account | `NexaAdmin`
 
 ---
@@ -160,7 +160,7 @@ hostname
 NX-WS-CRT03
 
 whoami
-nx-ws-crt-03\o.bennett
+nx-ws-crt03\o.bennett
 ```
 The results confirm that the lab was performed on workstation `NX-WS-CRT03` using the `o.bennett` account assigned to **Olivia Bennett**.
 
@@ -224,7 +224,7 @@ This confirms that the software deployment was performed from a **standard-user*
 
 `https://www.gimp.org/`
 
-The **GIMP Downloads** page was the opened:
+The **GIMP Downloads** page was then opened:
 
 `https://www.gimp.org/downloads/`
 
@@ -411,7 +411,7 @@ This avoided immediately accepting the installation without reviewing the availa
 
 <img width="580" height="445" alt="11-customize-installation" src="https://github.com/user-attachments/assets/7325b5d4-07b3-490c-8801-5c13534cccdb" />
 
-**Validation Result*:*`PASS`
+**Validation Result:** `PASS`
 
 ---
 
