@@ -86,3 +86,262 @@ The following objectives must be completed:
 10. Verify that the application was installed successfully.
 11. Document the security verification and deployment evidence.
 12. Record troubleshooting activities and lessons learned.
+
+---
+
+## 🛠️ Implementation & Evidence Documentation
+
+The software deployment was performed on workstation `NX-WS-CRT03` using the standard user account `o.bennett`.
+
+The implementation followed a controlled software deployment workflow:
+
+```text
+Workstation & User Validation
+        ↓ 
+Trusted Software Source
+        ↓ 
+Installer Acquisition
+        ↓ 
+SHA-256 Integrity Verification
+        ↓ 
+Malware Security Screening
+        ↓
+Installation Scope Review
+        ↓
+License & Installation Options
+        ↓
+Component Selection
+        ↓
+Installation
+        ↓
+Post-Installation Validation
+```
+The following evidence documents the implementation from the initial workstation and user validation through successful execution of GIMP 3.2.6.
+
+---
+
+## EV-01 — Workstation and User Identity
+
+The workstation identity and active user session were validated before beginning the software deployment.
+
+The following Windows commands were executed:
+
+```cmd
+hostname
+whoami
+```
+Observed results:
+
+```text
+hostname
+NX-WS-CRT03
+
+whoami
+nx-ws-crt-03\o.bennett
+```
+The results confirm that the lab was performed on workstation `NX-WS-CRT03` using the `o.bennett` account assigned to Olivia Bennett.
+
+**Evidence File:**
+
+<img width="858" height="512" alt="01-baseline-workstation-and-user" src="https://github.com/user-attachments/assets/d1d32f30-c803-497f-b3a7-6e9f5afe25a3" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-02 — Test User Account and Local Group Membership
+
+The `o.bennett` account was inspected using:
+
+```cmd
+net user o.bennett
+```
+
+The command output showed that the account is a member of the local `Users` group.
+
+This established the user context before software installation.
+
+**Evidence File:**
+
+<img width="858" height="512" alt="02-test-user-account" src="https://github.com/user-attachments/assets/66dc3710-3062-40c5-889e-487980af7456" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-03 — Administrative Privilege Boundary
+
+The local `Administrators` group was inspected using:
+
+```cmd
+net localgroup Administrators
+```
+
+The command output showed:
+
+```text
+NexaAdmin
+```
+
+The `o.bennett` account was not listed as a member of the local `Administrators` group.
+
+This confirms that the software deployment was performed from a standard-user context rather than from a local administrative account.
+
+**Evidence File:**
+
+<img width="858" height="512" alt="03-administrative-privilege-boundary" src="https://github.com/user-attachments/assets/be397be8-6326-4900-a093-b99378c6a108" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-04 — Official GIMP Download Source
+
+Microsoft Edge was opened and the official GIMP website was accessed:
+
+`https://www.gimp.org/`
+
+The GIMP Downloads page was the opened:
+
+`https://www.gimp.org/downloads/`
+
+The Windows download section identified GIMP 3.2.6 as the current stable release and provided the official Windows installer for x86_64 and ARM64.
+
+The installer was obtained directly from the official GIMP distribution page rather than from a third-party software repository.
+
+**Evidence File:** 
+
+<img width="858" height="600" alt="04-gimp-official-download-page" src="https://github.com/user-attachments/assets/dd5da8fc-ddeb-4ec9-bfb4-8d3123beb0a3" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-05 — Official Windows Installer Selection
+
+From the official GIMP Downloads page, the following Windows download option was selected:
+
+`Download GIMP 3.2.6 for x86_64 and ARM64 directly`
+
+This action initiated the download of the official Windows installer.
+
+
+**Evidence File:**
+
+<img width="858" height="600" alt="05-gimp-windows-download-selection" src="https://github.com/user-attachments/assets/484d131c-a3f0-483b-bc72-95cd16aa564e" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-06 — Installer Download
+
+The download completed successfully in Microsoft Edge.
+
+The downloaded installer was identified as:
+
+`gimp-3.2.6-setup.exe`
+
+The installer was then located in the Windows Downloads folder.
+
+**Evidence Files:**
+
+<img width="784" height="591" alt="06-installer-downloads-folder" src="https://github.com/user-attachments/assets/31d01582-bb4f-4d9b-9f33-224e852134f0" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-07 — Vendor-Published SHA-256 Reference
+
+The official GIMP Downloads page publishes the following SHA-256 hash for:
+
+`gimp-3.2.6-setup.exe`
+
+Vendor-published SHA-256:
+
+`9337cccbc01d4098ee7a3dab215b3afbe6ece99c5287c92441d6f12cf541ebca`
+
+This value was used as the reference for local installer integrity verification.
+
+**Evidence File:**
+
+<img width="858" height="600" alt="07-gimp-published-sha256" src="https://github.com/user-attachments/assets/e7d6cf39-bf77-4ba3-b823-71bcafe5ca96" />
+
+**Validation Result:** `DOCUMENTED`
+
+---
+
+## EV-08 — Local SHA-256 Integrity Calculation
+
+PowerShell was opened and the Downloads directory was accessed:
+
+```cmd
+cd "$env:USERPROFILE\Downloads"
+```
+
+The installer was then confirmed in the directory:
+
+```cmd
+Get-ChildItem .\gimp-3.2.6-setup.exe
+```
+
+The local SHA-256 value was calculated using the Windows `Get-FileHash` command:
+
+```cmd
+Get-FileHash .\gimp-3.2.6-setup.exe -Algorithm SHA256
+```
+
+Observed result:
+
+```text
+Algorithm       Hash
+---------       ----
+SHA256          9337CCCBC01D4098EE7A3DAB215B3AFBE6ECE99C5287C92441D6F12CF541EBCA
+```
+
+**Evidence File:**
+
+<img width="858" height="498" alt="08-installer-sha256-verification" src="https://github.com/user-attachments/assets/208ae0a4-04d0-4107-b3d7-ded8075c3d8c" />
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-09 — SHA-256 Integrity Comparison
+
+The locally calculated SHA-256 value was compared against the value published by GIMP.
+
+| **Verification Item** | **Result** |
+|:---:|:---:|
+| Installer | `gimp-3.2.6-setup.exe` |
+| Algorithm | SHA-256 |
+| Local | `9337cccbc01d4098ee7a3dab215b3afbe6ece99c5287c92441d6f12cf541ebca` |
+| Vendor Hash | `9337cccbc01d4098ee7a3dab215b3afbe6ece99c5287c92441d6f12cf541ebca` |
+| Comparison | Exact Match |
+| Result | `PASS` |
+
+The matching hashes provide evidence that the downloaded installer matched the vendor-published integrity value.
+
+**Validation Result:** `PASS`
+
+---
+
+## EV-10 — VirusTotal Security Screening
+
+As an additional security screening step, the downloaded installer was submitted to **VirusTotal**.
+
+The scan result reported:
+
+```text
+0 / 69 detections
+```
+The VirusTotal result also displayed the hash associated with the submitted file.
+
+This screening was treated as an additional security check rather than as a replacement for the SHA-256 integrity verification.
+
+**Evidence File:**
+
+
+
+**Validation Result:** `PASS — 0/69 detections reported`
