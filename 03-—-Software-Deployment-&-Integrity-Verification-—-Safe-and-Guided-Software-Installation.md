@@ -298,19 +298,19 @@ This value was used as the reference for local installer integrity verification.
 
 **PowerShell** was opened and the Downloads directory was accessed:
 
-```cmd
+```PowerShell
 cd "$env:USERPROFILE\Downloads"
 ```
 
 The installer was then confirmed in the directory:
 
-```cmd
+```PowerShell
 Get-ChildItem .\gimp-3.2.6-setup.exe
 ```
 
 The local SHA-256 value was calculated using the Windows `Get-FileHash` command:
 
-```cmd
+```PowerShell
 Get-FileHash .\gimp-3.2.6-setup.exe -Algorithm SHA256
 ```
 
