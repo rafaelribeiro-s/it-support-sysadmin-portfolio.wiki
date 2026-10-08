@@ -151,3 +151,37 @@ The environment represents a standalone corporate workstation assigned to the Fi
 | Test Application | Mozilla Firefox |
 | Firewall Rule Type | Outbound Program Rule |
 | Rule Action | Block the Connection |
+
+---
+
+## 🛠️ Implementation & Evidence Documentation
+
+The firewall configuration and validation will be performed on workstation `NX-WS-FIN02`, reusing the virtual machine previously used in Lab 02. The test user is `d.carter`, and authorized administrative elevation may be required to configure firewall rules.
+
+The implementation follows a controlled endpoint firewall validation workflow:
+
+```text
+Workstation & User Validation
+        ↓
+Firewall Status Verification
+        ↓
+Active Network Profile Review
+        ↓
+Baseline Firefox Connectivity Test
+        ↓
+Advanced Firewall Configuration
+        ↓
+Outbound Program Rule Creation
+        ↓
+Rule Configuration & Enforcement Validation
+        ↓
+Firefox Connectivity Test with Rule Enabled
+        ↓
+Temporary Rule Rollback
+        ↓
+Post-Rollback Connectivity Validation
+```
+
+The following evidence will document the process from the initial workstation and firewall assessment through rule enforcement testing and post-rollback connectivity validation.
+
+Evidence will be captured during implementation, and all reported results will reflect the actual behavior observed in the lab environment.
