@@ -190,14 +190,39 @@ Evidence will be captured during implementation, and all reported results will r
 
 ## EV-01 — Workstation and User Context
 
+**Action Performed:** Verified the workstation hostname and the currently signed-in user by running the `hostname` and `whoami` commands in Command Prompt.
+
+**Observed Result:** The workstation hostname was confirmed as  `NX-WS-FIN02`, and the logged-in account was identified as `nx-ws-fin02\d.carter`.
+
+**Security Significance:** This validation establishes the endpoint identity and user context before making firewall configuration changes. It also confirms that the initial assessment was performed under the intended standard-user account.
+
+**Evidence File:** 
+
 <img width="858" height="500" alt="01-workstation-identity-and-user-context" src="https://github.com/user-attachments/assets/dcfca6dd-dcef-4395-9b12-314378993981" />
 
 ---
 
-## EV-02 — User Privilege Validation
+## EV-02A — Standard User Group Membership
+
+**Action Performed:** Executed the `net user d.carter` command in Command Prompt to inspect the local account properties and group memberships.
+
+**Observed Result:** The command output showed `*Users` under **Local Group Memberships**, confirming that `d.carter` belongs to the local standard-users group.
+
+**Security Significance:** This result supports the validation that `d.carter` is intended for standard-user activity rather than administrative configuration tasks.
+
+**Evidence File:**
 
 <img width="858" height="500" alt="02-user-local-group-membership" src="https://github.com/user-attachments/assets/b7291fe6-b459-4097-a4ad-58552868a5d9" />
 
+### Local Administrators Group Membership
+
+**Action Performed:** Executed the `net localgroup Administrators` command to identify the accounts belonging to the workstation's local Administrators group.
+
+**Observed Result:** The output listed `NexaAdmin` as a member. The account `d.carter` was not listed in the group.
+
+**Security Significance:** This confirms that the test user does not have membership in the local Administrators group, while the separate `NexaAdmin` account provides the administrative context required for the firewall configuration.
+
+Evidence File:
 
 <img width="858" height="500" alt="03-local-administrator-group-membership" src="https://github.com/user-attachments/assets/08372768-3e02-46c8-8c21-f8f2f97422b9" />
 
@@ -205,16 +230,116 @@ Evidence will be captured during implementation, and all reported results will r
 
 ## EV-03 — Initial Firewall Status
 
+**Action Performed:** Opened the Start menu, searched for **Windows Security**, and launched the application to access the endpoint security settings.
+
+**Observed Result:** The Windows Security home screen displayed the available protection areas, including Virus & threat protection, Account protection, Firewall & network protection, and App & browser control.
+
+**Security Significance:** This step establishes the starting point for inspecting the workstation's built-in security controls before applying the test firewall rule.
+
+**Evidence File:** 
+
 <img width="800" height="632" alt="04-windows-security-firewall-navigation" src="https://github.com/user-attachments/assets/d152a2a5-4452-49c9-a382-17c4d97ec15d" />
 
----
+### Firewall Profile Status
 
-## EV-04 — Active Network Profile
+**Action Performed:** Selected **Firewall & network protection** in Windows Security to inspect the firewall status across the available network profiles.
+
+**Observed Result:** Windows Security reported that Microsoft Defender Firewall was enabled for all three profiles: Domain network, Private network, and Public network. The **Public network** profile was identified as the active network profile during the assessment.
+
+**Security Significance:** The initial status confirms that the built-in firewall was already enabled before the lab rule was created. Identifying the active Public profile was important because the test rule was designed to apply only to that profile.
+
+**Evidence:**
 
 <img width="800" height="632" alt="05-initial-firewall-profile-status" src="https://github.com/user-attachments/assets/dadcb8d2-9bfd-4b44-bcff-68f99ff13a24" />
 
 ---
 
-## EV-05 — Baseline Firefox Connectivity
+## EV-04 — Baseline Firefox Connectivity
+
+**Action Performed:** Before creating the outbound firewall rule, launched Mozilla Firefox while signed in as the standard user `d.carter` and navigated to `https://www.google.com` to verify normal internet connectivity.
+
+**Observed Result:** Google loaded successfully in Firefox, confirming that the browser could access the website before the test rule was applied.
+
+**Security Significance:** Establishing a successful baseline provides a reference point for the subsequent enforcement test. It helps distinguish connectivity behavior observed after the firewall rule is enabled from the browser's normal behavior before the configuration change.
+
+**Evidence File:**
 
 <img width="858" height="603" alt="06-baseline-firefox-connectivity" src="https://github.com/user-attachments/assets/78175d32-84d6-4230-a49b-b6ce93f72a47" />
+
+---
+
+## EV-05 — Advanced Firewall Console: Access Control Validation
+
+**Action Performed:** Opened the Start menu and searched for **Windows Defender Firewall with Advanced Security** while signed in as the standard user `d.carter`.
+
+**Observed Result:** The advanced firewall management console was selected for launch. The subsequent access-denied message is documented in the next evidence item.
+
+**Security Significance:** This step records the attempt to access advanced firewall management from the standard-user session, before switching to the authorized administrative account.
+
+**Evidence File:**
+
+<img width="774" height="658" alt="07-advanced-firewall-console" src="https://github.com/user-attachments/assets/77ecc2e1-beb1-442c-ac5d-a7eea3eee912" />
+
+### Administrative Permission Denied
+
+**Action Performed:** Attempted to open Windows Defender Firewall with Advanced Security on the local computer under the `d.carter` account.
+
+**Observed Result:** Windows displayed an error stating that the account did not have the correct permissions to open the console. The message specified that membership in the local `Administrators` or `Network Operators` group was required and returned error code `0x5`.
+
+**Security Significance:** This result demonstrates the administrative privilege boundary enforced by Windows. It is consistent with the earlier group membership checks, which showed that `d.carter` belongs to the local `Users` group and is not a member of `Administrators`. The error message also identifies `Network Operators` as an alternative group authorized to access the console.
+
+**Evidence File:**
+
+<img width="858" height="605" alt="08-advanced-firewall-console-access-denied" src="https://github.com/user-attachments/assets/a972f8f9-3d8e-4305-a0ca-16131383910a" />
+
+---
+
+## EV-06 — Advanced Firewall Console: Administrative Access
+
+Action Performed: Signed in using the authorized administrative account `NexaAdmin`, opened the Start menu, and searched for **Windows Defender Firewall with Advanced Security**. Right-clicked the search result and selected **Run as administrator** to launch the management console with administrative privileges.
+
+**Observed Result:** The Windows Defender Firewall with Advanced Security console opened successfully and displayed the available firewall management options, allowing access to advanced configuration settings.
+
+**Security Significance:** This result demonstrates that advanced firewall management was accessible from the authorized administrative account after access had been denied in the `d.carter` standard-user session. It supports the principle of least privilege by separating routine user activity from administrative security configuration.
+
+**Evidence File:**
+
+<img width="858" height="605" alt="09-advanced-firewall-console-admin-access" src="https://github.com/user-attachments/assets/42c39adb-8b6a-4ee5-b2fe-65572d9205ff" />
+
+---
+
+## EV-07 — FireFox Executable Path
+
+**Action Performed:** Opened the Start menu, searched for **Firefox**, and selected **Open file location** to identify the shortcut used to launch the browser.
+
+**Observed Result:** Windows opened the Start Menu Programs directory at `C:\ProgramData\Microsoft\Windows\Start Menu\Programs`, where the Firefox shortcut was located.
+
+**Security Significance:** Identifying the shortcut provided the starting point for locating the browser's actual executable. A program-based firewall rule must reference the executable rather than the Start Menu shortcut.
+
+**Evidence File:**
+
+<img width="784" height="591" alt="10-firefox-shortcut-target" src="https://github.com/user-attachments/assets/7960ce04-7b51-4067-9c83-2bbdf38d46e8" />
+
+### Firefox Executable Location
+
+**Action Performed:** Right-clicked the Firefox shortcut, selected Open file location, and inspected the destination directory to identify the browser application file.
+
+**Observed Result:** Windows opened `C:\Program Files\Mozilla Firefox`, where the Firefox application executable was located. The executable's full path was identified as:
+
+`C:\Program Files\Mozilla Firefox\firefox.exe`
+
+**Security Significance:** Confirming the executable path was essential for configuring the outbound program-based firewall rule against the intended application. Using an incomplete or incorrect path could prevent the rule from matching Firefox's network traffic, even if the rule itself was enabled.
+
+**Evidence File:**
+
+<img width="784" height="591" alt="11-firefox-executable-location" src="https://github.com/user-attachments/assets/23f47098-f214-49be-a6fb-051b620c49c7" />
+
+---
+
+## EV-09 — Rule
+
+---
+
+## EV-10 — Outbound Firewall Rule Validation
+
+---
