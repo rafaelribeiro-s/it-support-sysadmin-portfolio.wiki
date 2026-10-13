@@ -185,3 +185,36 @@ Post-Rollback Connectivity Validation
 The following evidence will document the process from the initial workstation and firewall assessment through rule enforcement testing and post-rollback connectivity validation.
 
 Evidence will be captured during implementation, and all reported results will reflect the actual behavior observed in the lab environment.
+
+---
+
+## EV-01 — Workstation and User Context
+
+<img width="858" height="500" alt="01-workstation-identity-and-user-context" src="https://github.com/user-attachments/assets/dcfca6dd-dcef-4395-9b12-314378993981" />
+
+---
+
+## EV-02 — User Privilege Validation
+
+<img width="858" height="500" alt="02-user-local-group-membership" src="https://github.com/user-attachments/assets/b7291fe6-b459-4097-a4ad-58552868a5d9" />
+
+
+<img width="858" height="500" alt="03-local-administrator-group-membership" src="https://github.com/user-attachments/assets/08372768-3e02-46c8-8c21-f8f2f97422b9" />
+
+---
+
+## EV-03 — Initial Firewall Status
+
+<img width="800" height="632" alt="04-windows-security-firewall-navigation" src="https://github.com/user-attachments/assets/d152a2a5-4452-49c9-a382-17c4d97ec15d" />
+
+---
+
+## EV-04 — Active Network Profile
+
+<img width="800" height="632" alt="05-initial-firewall-profile-status" src="https://github.com/user-attachments/assets/dadcb8d2-9bfd-4b44-bcff-68f99ff13a24" />
+
+---
+
+## EV-05 — Baseline Firefox Connectivity
+
+<img width="858" height="603" alt="06-baseline-firefox-connectivity" src="https://github.com/user-attachments/assets/78175d32-84d6-4230-a49b-b6ce93f72a47" />
