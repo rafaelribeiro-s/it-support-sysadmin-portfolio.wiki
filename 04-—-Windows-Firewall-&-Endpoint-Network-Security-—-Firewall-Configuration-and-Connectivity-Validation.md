@@ -457,3 +457,42 @@ Evidence File:
 <img width="431" height="579" alt="20-outbound-firewall-rule-advanced-profile" src="https://github.com/user-attachments/assets/b6044641-fdbd-4428-9452-ea791de0164d" />
 
 ---
+
+## EV-10 — Firewall Rule Enforcement Validation
+
+**Action Performed:** Returned to the standard-user session `d.carter` and launched Mozilla Firefox to test application connectivity with the outbound firewall rule enabled.
+
+**Observed Result:** Firefox opened successfully under the standard-user session, allowing the application connectivity test to proceed.
+
+**Security Significance:** Performing the test under `d.carter` verifies the rule's observed impact from the intended employee-user context rather than from the administrative session used to configure the firewall.
+
+**Evidence File:** 
+
+<img width="858" height="603" alt="21-firefox-standard-user-session" src="https://github.com/user-attachments/assets/2b6ea585-13cc-4a43-8290-9dcbc8de88c1" />
+
+### Outbound Connection Blocked
+
+**Action Performed:** In Firefox, navigated to `https://www.google.com` and waited for the page to load while `Firefox Outbound Block Test` remained enabled.
+
+**Observed Result:** Firefox failed to establish a connection to `www.google.com` and displayed the **Unable to connect** message. The browser indicated that the site might be unavailable or that a firewall or proxy could be preventing access.
+
+**Security Significance:** Compared with the successful baseline connectivity test documented in EV-04, this failure occurred after the program-based outbound rule was configured and enabled. Combined with the verified executable path, Block action, and Public profile, the result supports the conclusion that the rule successfully restricted Firefox connectivity during the test.
+
+**Evidence File:**
+
+<img width="858" height="603" alt="22-firefox-connectvity-blocked" src="https://github.com/user-attachments/assets/75b579f1-9ec5-416d-b1cd-3786b9ff1a49" />
+
+---
+
+## 🛠️ Troubleshooting
+
+
+---
+
+## 🧠 Lessons Learned
+
+
+---
+
+## ✅ Final Result
+
