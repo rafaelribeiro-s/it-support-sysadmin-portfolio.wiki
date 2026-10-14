@@ -336,10 +336,124 @@ Action Performed: Signed in using the authorized administrative account `NexaAdm
 
 ---
 
-## EV-09 — Rule
+## EV-08 — Outbound Firewall Rule Configuration
+
+**Action Performed:** In the `NexaAdmin` session, opened Windows Defender Firewall with Advanced Security and selected **Outbound Rules** in the left navigation pane.
+
+**Observed Result:** The Outbound Rules view displayed the available outbound firewall rules and the administrative actions, including **New Rule**, for creating a new rule.
+
+**Security Significance:** Access to the outbound rule management interface allowed the authorized administrator to configure a program-specific network restriction without granting administrative privileges to the standard user `d.carter`.
+
+**Evidence File:**
+
+<img width="858" height="605" alt="12-outbound-rules-admin-view" src="https://github.com/user-attachments/assets/f2fe9eb7-657b-495a-847e-3be602fe31b7" />
+
+
+### Rule Type Selection
+
+**Action Performed:** Selected **New Rule** from the Outbound Rules pane to launch the New Outbound Rule Wizard. On the **Rule Type** screen, selected **Program** and clicked **Next**.
+
+**Observed Result:** The wizard proceeded to the Program configuration screen, allowing the rule to target a specific application executable.
+
+**Security Significance:** A program-based rule provides application-specific control over outbound connections, rather than applying a blanket restriction to all applications or network traffic.
+
+**Evidence File:**
+
+<img width="712" height="579" alt="13-outbound-rule-type-selection" src="https://github.com/user-attachments/assets/5e62cee5-ce09-475e-a638-e537cb9a51da" />
+
+### Program Path Configuration
+
+**Action Performed:** On the Program screen, selected This program path and entered the verified Firefox executable path:
+
+`C:\Program Files\Mozilla Firefox\firefox.exe`
+
+Then clicked **Next**.
+
+**Observed Result:** The rule was configured to target the Mozilla Firefox executable at the specified path.
+
+**Security Significance:** Specifying the full executable path associates the rule with the intended application. An incorrect or incomplete path can prevent the rule from matching the application's network traffic.
+
+**Evidence File:**
+
+<img width="712" height="579" alt="14-firefox-program-path-configuration" src="https://github.com/user-attachments/assets/3f1d4947-4833-479b-a6f1-5559053b48b9" />
+
+### Firewall Action Selection
+
+**Action Performed:** On the **Action** screen, selected **Block the connection** and clicked **Next**.
+
+**Observed Result:** The wizard was configured to block connections matching the rule's program, profile, and other applicable conditions.
+
+**Security Significance:** The Block action provides an explicit restriction on outbound connections from the selected application when the rule applies.
+
+**Evidence File:**
+
+<img width="712" height="579" alt="15-outbound-rule-block-action" src="https://github.com/user-attachments/assets/4cc5396e-2280-4582-a525-6f77456bc1e5" />
+
+### Network Profile Selection
+
+**Action Performed:** On the **Profile** screen, selected **Public** while leaving **Domain** and **Private** unchecked, then clicked **Next**.
+
+**Observed Result:** The rule was configured to apply only when the Public network profile is active.
+
+**Security Significance:** Restricting the rule to the Public profile limits its intended scope and avoids applying this specific test restriction to the Domain and Private profiles.
+
+**Evidence File:**
+
+<img width="712" height="579" alt="16-outbound-rule-public-profile" src="https://github.com/user-attachments/assets/5a523689-27b6-413e-b224-e2a22afbaf3e" />
+
+### Rule Name and Description
+
+**Action Performed:** On the **Name** screen, entered the following rule details:
+
+**Name:** `Firefox Outbound Block Test`
+
+**Description:** `Temporary outbound program-based firewall rule for validating Mozilla Firefox connection blocking on the Public network profile. Disable or remove after testing.`
+
+After entering the details, clicked **Finish** to create the rule.
+
+**Observed Result:** The rule was created with the specified name and description. Its enabled state and configured properties were subsequently inspected in the Outbound Rules list and rule properties.
+
+**Security Significance:** A clear name and description make the purpose, scope, and temporary nature of the rule identifiable during troubleshooting and future administration.
+
+**Evidence File:**
+
+<img width="712" height="579" alt="17-outbound-rule-name-and-description" src="https://github.com/user-attachments/assets/6d3f1ee9-db91-4f5f-89b8-5192ae47e60f" />
 
 ---
+## EV-09 — Outbound Firewall Rule Validation
 
-## EV-10 — Outbound Firewall Rule Validation
+**Action Performed:** In Windows Defender Firewall with Advanced Security, running under the `NexaAdmin` account, selected **Outbound Rules** in the left navigation pane and located the rule `Firefox Outbound Block Test`.
+
+**Observed Result:** The rule appeared in the Outbound Rules list, allowing its configuration and status to be inspected.
+
+**Security Significance:** Confirming the rule's presence in the management console establishes that the firewall configuration was created and can be identified for subsequent validation.
+
+Evidence File:
+
+<img width="858" height="605" alt="18-outbound-firewall-rule-list-validation" src="https://github.com/user-attachments/assets/7b7904c2-9589-48d7-8cd5-f763690cf723" />
+
+### General Rule Properties Validation
+
+**Action Performed:** Opened the properties of `Firefox Outbound Block Test` and inspected the **General** tab to verify the rule's enabled state and configured action.
+
+**Observed Result:** The rule was shown as enabled, and its action was set to **Block the connection**.
+
+**Security Significance:** These settings confirm that the rule was enabled to block matching outbound connections rather than merely existing as an inactive configuration.
+
+**Evidence File:**
+
+<img width="431" height="579" alt="19-outbound-firewall-rule-general-properties" src="https://github.com/user-attachments/assets/04b50a67-3bbd-49cb-9156-4b0d05200c5c" />
+
+### Advanced Profile Validation
+
+**Action Performed:** Opened the **Advanced** tab in the rule properties and inspected the network profile selection.
+
+**Observed Result:** The **Public** profile was selected for the rule.
+
+**Security Significance:** This confirms that the rule's configured scope matches the lab requirement: blocking Firefox outbound connections when the Public network profile is active, without intentionally applying this test rule to the Domain or Private profiles.
+
+**Evidence File:**
+
+<img width="431" height="579" alt="20-outbound-firewall-rule-advanced-profile" src="https://github.com/user-attachments/assets/b6044641-fdbd-4428-9452-ea791de0164d" />
 
 ---
