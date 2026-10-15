@@ -551,6 +551,7 @@ The configuration is intended to support demanding 4K editing, separate system a
 ### Technical Assessment Summary
 
 | **Requirement** | **Documented Result** | **Status** |
+|:---:|:---:|:---:|
 | Business workload | 4K editing and high-resolution graphics documented | `DOCUMENTED` |
 | Adobe requirements | Official technical requirements identified | `REFERENCE IDENTIFIED` |
 | Windows compatibility | Microsoft processor support reference identified | `REFERENCE IDENTIFIED` |
@@ -577,35 +578,24 @@ The workstation is recommended for procurement review.
 
 ## 📚 References
 
-1. Adobe — Premiere Pro Technical Requirements
-https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/adobe-premiere-pro-technical-requirements.html
+1. [Adobe — Premiere Pro Technical Requirements](https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/adobe-premiere-pro-technical-requirements.html)
 
-2. Adobe — Storage Recommendations for Premiere
-https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/storage-recommendations.html
+2. [Adobe — Storage Recommendations for Premiere](https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/storage-recommendations.html)
 
-3. Microsoft Learn — Supported Intel Processors for Windows 11 Version 25H2
-https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors
+3. [Microsoft Learn — Supported Intel Processors for Windows 11 Version 25H2](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors)
 
-4. Microsoft — Windows 11 Specifications and Requirements
-https://www.microsoft.com/windows/windows-11-specifications
+4. [Microsoft — Windows 11 Specifications and Requirements](https://www.microsoft.com/windows/windows-11-specifications)
 
-5. Intel — Core Ultra Desktop Processors
-https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html
+5. [Intel — Core Ultra Desktop Processors](https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html)
 
-6. NVIDIA — GeForce RTX 5070 Family
-https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/
+6. [NVIDIA — GeForce RTX 5070 Family](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/)
 
-7. ASUS — TUF GAMING Z890-PLUS WIFI Specifications
-https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/
+7. [ASUS — TUF GAMING Z890-PLUS WIFI Specifications](https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/)
 
-8. Samsung — 990 PRO NVMe SSD
-https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/
+8. [Samsung — 990 PRO NVMe SSD](https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/)
 
-9. Corsair — RM850e ATX 3.1 Power Supply
-https://www.corsair.com/us/en/p/psu/cp-9020338-na/rm850e-atx-3-1-low-noise-atx-power-supply-with-thermalprotect-12v-2x6-cable-white-cp-9020338-na
+9. [Corsair — RM850e ATX 3.1 Power Supply](https://www.corsair.com/us/en/p/psu/cp-9020338-na/rm850e-atx-3-1-low-noise-atx-power-supply-with-thermalprotect-12v-2x6-cable-white-cp-9020338-na)
 
-10. ARCTIC — Liquid Freezer III
-https://www.arctic.de/en/Liquid-Freezer-III-360/
+10. [ARCTIC — Liquid Freezer III](https://www.arctic.de/en/Liquid-Freezer-III-360/)
 
-11. Corsair — 5000D Airflow
-https://www.corsair.com/us/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-pc-case-black-cc-9011210-ww
+11. [Corsair — 5000D Airflow](https://www.corsair.com/us/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-pc-case-black-cc-9011210-ww)
