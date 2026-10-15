@@ -299,7 +299,7 @@ The motherboard's specifications must be checked for processor support, firmware
 
 **Action Performed:** Selected an NVIDIA GeForce RTX 5070 12 GB graphics card and 64 GB DDR5 RAM for the proposed workstation.
 
-Official Source:
+**Official Source:**
 
 [NVIDIA GeForce RTX 5070 Family](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/)
 
@@ -325,10 +325,287 @@ The exact graphics card model and memory kit must be selected according to physi
 
 **Action Performed:** Calculated estimated incoming source-media accumulation using the business requirement of approximately 500 GB per week.
 
-**Calculation: **
+**Calculation:**
 
 ```text
 Estimated Incoming Media = Weekly Media Volume × Number of Weeks
 ```
 
-| 
+**Using 500 GB per week:**
+
+| **Period** | **Estimated Incoming Media** |
+|:---:|:---:|
+| 1 week | 500 GB |
+| 4 week | 2 TB |
+| 8 week | 4 TB |
+| 12 week | 6 TB |
+| 26 week | 13 TB |
+| 52 week | 26 TB |
+
+These calculations use decimal storage units, where 1 TB equals 1,000 GB.
+
+**Technical Significance:** The figures represent incoming source media only. They do not include cache, proxies, project files, exports, or free-space requirements.
+
+The proposed 4 TB media SSD is intended for active projects, not indefinite accumulation.
+
+---
+
+## EV-08 — Network Storage and 10 GbE Planning
+
+**Action Performed:** Reviewed the selected motherboard's integrated Ethernet specification and included a separate 10 GbE network adapter in the proposed configuration.
+
+**Official Source:**
+
+[ASUS TUF GAMING Z890-PLUS WIFI — Official Specifications](https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/)
+
+**Proposed Configuration:**
+
+* Integrated motherboard Ethernet: 2.5 GbE.
+* Additional workstation networking: Compatible PCIe 10 GbE RJ45 adapter.
+* Shared storage: Company NAS or file server with compatible 10 GbE connectivity.
+
+**Technical Significance:** Adobe identifies 10 Gigabit Ethernet as a recommended option for 4K shared-storage workflows.
+
+The separate adapter is included because the motherboard's integrated Ethernet connection is rated at 2.5 GbE. The complete network path must also support 10 GbE, including the adapter, cabling, switching infrastructure, and NAS or file server.
+
+The actual transfer rate will depend on the complete storage and network configuration.
+
+**Evidence File:**
+
+<img width="848" height="828" alt="07-network-interface-specifications" src="https://github.com/user-attachments/assets/8b1f8972-88bb-4586-9035-6c135d650b30" />
+
+---
+
+## EV-09 — Project Storage and Transfer Workflow
+
+**Action Performed:** Defined the intended process for storing active media, preparing approved deliverables, transferring project packages, and managing revisions.
+
+**Proposed Workflow:**
+
+```text
+Incoming Media
+      ↓
+Local NVMe Media SSD
+      ↓
+Active Editing in Premiere Pro
+      ↓
+Project Review and Approval
+      ↓
+Transfer to Company NAS / File Server
+      ↓
+Destination and File Integrity Verification
+      ↓
+Retention Policy Review
+      ↓
+Remove Eligible Local Copies
+```
+
+**Revision Workflow:**
+
+```text
+Revision Requested
+      ↓
+Determine Revision Complexity
+      ↓
+Minor Revision: NAS, if performance is suitable
+      ↓
+Major Revision: Copy to Local NVMe SSD
+      ↓
+Edit and Save Revised Project
+      ↓
+Transfer Approved Revision to NAS
+      ↓
+Verify Destination Files
+```
+
+**Technical Significance:** The workflow separates active editing from approved shared deliverables and defines verification before eligible local copies are removed.
+
+**Example project names:**
+
+* Campaign_Christmas_v1_APPROVED
+
+* Campaign_Christmas_v2_REVISION
+
+* Campaign_Christmas_v2_APPROVED
+
+---
+
+## EV-10 — Final Hardware Configuration
+
+**Action Performed:** Consolidated the workload assessment, published application requirements, operating system compatibility considerations, storage calculations, and networking requirements into a single workstation recommendation.
+
+**Recommended Configuration:**
+
+| **Component** | **Selected Specification** |
+|:---:|:---:|
+| CPU | Intel Core Ultra 7 265K |
+| GPU | NVIDIA GeForce RTX 5070 12 GB |
+| RAM | 64 GB DDR5, 2x 32 GB |
+| Motherboard | ASUS TUF GAMING Z890-PLUS WIFI |
+| System SSD | Samsung 990 PRO 1TB NVMe |
+| Media SSD | Samsung 990 PRO 4 TB NVMe |
+| Power Supply | Corsair RM850e 850 W ATX 3.1 |
+| CPU Cooling | ARTIC Liquid Freezer III 360 |
+| Case | Corsair 5000D Airflow |
+| Network | Compatible PCIe 10 GbE RJ45 adapter |
+| Operating System | Windows 11 Pro |
+| Monitor | 27-inch IPS, 2560 x 1440 |
+
+**Technical Significance:** The selected design exceeds Adobe's published 4K recommendations for RAM and GPU memory, separates operating system storage from active media, and includes a 10 GbE adapter for the intended shared-storage workflow.
+
+---
+
+## 🛠️ Troubleshooting and Risk Assessment
+
+No physical troubleshooting or deployment tests are claimed in this case study. The following items identify the principal risks to assess during procurement and implementation.
+
+### 1. Local Media Capacity
+
+**Potential Issue:** The active media SSD may fill if source media accumulates faster than completed projects are transferred or retention rules permit local deletion.
+
+**Assessment:** The incoming-media estimate reaches approximately 2 TB over four weeks and 4 TB over eight weeks, before cache, proxies, exports, and other files.
+
+**Planned Control:** Monitor free space, maintain a project transfer workflow, and remove local copies only after verification and policy review.
+
+
+### 2. Shared Storage Throughput
+
+**Potential Issue:** A 10 GbE adapter does not guarantee 10 Gbps end-to-end throughput.
+
+**Assessment:** The network adapter, cabling, switch, NAS interface, storage media, and server configuration all influence performance.
+
+**Planned Control:** Verify the network path and test representative file transfers during acceptance testing.
+
+### 3. Hardware Compatibility
+
+**Potential Issue:** Components selected by product family may differ in dimensions, connectors, cooling requirements, and expansion compatibility.
+
+**Assessment:** Exact product SKUs and manufacturer specifications must be reviewed before purchase.
+
+**Planned Control:** Complete a bill-of-materials compatibility review before procurement and physical assembly.
+
+### 4. Data Protection and Recovery
+
+**Potential Issue:** Transferring a project to a NAS may create a shared copy without ensuring recoverability.
+
+**Assessment:** Backup coverage, retention periods, access controls, and recovery testing are separate requirements.
+
+**Planned Control:** Confirm the organizational backup and recovery process before production handover.
+
+### Troubleshooting Summary
+
+The principal risks concern storage growth, shared-storage throughput, hardware compatibility, and data recoverability. The proposed workflow addresses these risks through capacity planning, end-to-end network validation, procurement checks, and explicit backup and retention requirements.
+
+---
+
+## 🧠 Lessons Learned
+
+This lab reinforces several practical concepts related to enterprise workstation provisioning and IT support.
+
+### 1. Hardware Selection Should Follow Workload Assessment
+
+The workstation should be selected based on the employee's actual workload and application requirements. CPU, GPU, memory, storage, and networking must be evaluated as parts of a complete system.
+
+### 2. Published Requirements Provide a Defensible Baseline
+
+Adobe's technical requirements provide a reference for memory, GPU memory, display resolution, storage, and shared-storage networking. A documented comparison makes the recommendation easier to explain and review.
+
+### 3. Storage Capacity Requires a Defined Workflow
+
+A 4 TB SSD may be suitable for active projects, but it is not a substitute for long-term storage planning. Incoming media volume, project duration, cache growth, exports, and retention policies all affect capacity.
+
+### 4. System and Media Storage Serve Different Purposes
+
+Separating the operating system and applications from active media helps establish a clear storage design. The media cache and active project files should use appropriate high-speed storage.
+
+### 5. Shared Storage Depends on the Entire Network Path
+
+A workstation-side 10 GbE adapter alone cannot guarantee the intended performance. The NAS, switch, cabling, and storage configuration must also support the workflow.
+
+### 6. A NAS Is Not Automatically a Backup
+
+A shared copy can improve access and collaboration but does not, by itself, establish recoverability. Backup coverage, retention, and recovery testing must be handled separately.
+
+### 7. Procurement Compatibility Must Be Documented
+
+A technically suitable CPU or GPU can still be incompatible with a particular motherboard, case, cooler, or power supply. Exact-SKU compatibility review is part of responsible IT procurement.
+
+### 8. Design Evidence Is Different from Deployment Evidence
+
+Manufacturer specifications support the recommendation, while physical tests demonstrate how an assembled workstation behaves. A professional case study should distinguish between these types of evidence.
+
+### Key Takeaway
+
+Effective hardware provisioning combines business requirements, vendor specifications, capacity planning, component compatibility, network and storage design, and acceptance criteria. The goal is not simply to select powerful components, but to document a configuration that is appropriate, supportable, and ready for controlled procurement and validation.
+
+---
+
+## ✅ Final Result
+
+The workstation provisioning assessment for `NX-WS-MKT05` produced a recommended configuration for the Marketing & Growth department.
+
+The selected design consists of an **Intel Core Ultra 7 265K** processor, **NVIDIA GeForce RTX 5070** 12 GB GPU, 64 GB DDR5 RAM, a **1 TB system NVMe SSD**, a **4 TB media NVMe SSD**, and a compatible **PCIe 10 GbE adapter**.
+
+The configuration is intended to support demanding 4K editing, separate system and active media storage, and the proposed shared-storage workflow.
+
+### Technical Assessment Summary
+
+| **Requirement** | **Documented Result** | **Status** |
+| Business workload | 4K editing and high-resolution graphics documented | `DOCUMENTED` |
+| Adobe requirements | Official technical requirements identified | `REFERENCE IDENTIFIED` |
+| Windows compatibility | Microsoft processor support reference identified | `REFERENCE IDENTIFIED` |
+| CPU and motherboard | Proposed platform selected | `RECOMMENDED` |
+| GPU and memory | RTX 5070 12 GB and 64 GB DDR5 selected | `RECOMMENDED` |
+| System and media storage | Separate 1 TB and 4 TB NVMe SSDs specified | `RECOMMENDED` |
+| Storage capacity | Weekly and cumulative source-media estimates calculated | `DOCUMENTED` |
+| Shared storage networking | 10 GbE adapter included in the proposed design | `RECOMMENDED` |
+| Project transfer workflow | Verification, retention, and revision handling defined | `DOCUMENTED` |
+
+### Final Assessment
+
+The documented configuration provides a reasoned baseline for procurement review. It exceeds Adobe's published 4K recommendations for RAM and GPU memory, separates operating system and active media storage, and includes 10 GbE connectivity for the intended shared-storage workflow.
+
+The project also defines the operational controls needed to manage active media, approved project packages, revisions, and eligible local copy removal.
+
+### Overall Lab Status
+
+`HARDWARE REQUIREMENTS ASSESSMENT AND WORKSTATION RECOMMENDATION — DOCUMENTED`
+
+The workstation is recommended for procurement review.
+
+---
+
+## 📚 References
+
+1. Adobe — Premiere Pro Technical Requirements
+https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/adobe-premiere-pro-technical-requirements.html
+
+2. Adobe — Storage Recommendations for Premiere
+https://helpx.adobe.com/premiere/desktop/get-started/technical-requirements/storage-recommendations.html
+
+3. Microsoft Learn — Supported Intel Processors for Windows 11 Version 25H2
+https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors
+
+4. Microsoft — Windows 11 Specifications and Requirements
+https://www.microsoft.com/windows/windows-11-specifications
+
+5. Intel — Core Ultra Desktop Processors
+https://www.intel.com/content/www/us/en/products/sku/241063/intel-core-ultra-7-processor-265k-30m-cache-up-to-5-50-ghz/specifications.html
+
+6. NVIDIA — GeForce RTX 5070 Family
+https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/
+
+7. ASUS — TUF GAMING Z890-PLUS WIFI Specifications
+https://www.asus.com/us/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/
+
+8. Samsung — 990 PRO NVMe SSD
+https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/
+
+9. Corsair — RM850e ATX 3.1 Power Supply
+https://www.corsair.com/us/en/p/psu/cp-9020338-na/rm850e-atx-3-1-low-noise-atx-power-supply-with-thermalprotect-12v-2x6-cable-white-cp-9020338-na
+
+10. ARCTIC — Liquid Freezer III
+https://www.arctic.de/en/Liquid-Freezer-III-360/
+
+11. Corsair — 5000D Airflow
+https://www.corsair.com/us/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-pc-case-black-cc-9011210-ww
