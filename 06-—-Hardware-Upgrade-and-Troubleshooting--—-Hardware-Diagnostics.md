@@ -210,7 +210,7 @@ The evidence items below document the inventory, performance symptoms, maintenan
 
 **Action Performed:** Collected processor information through the terminal, including the reported CPU model, processor configuration, and clock speed.
 
-**Command:** 
+**Command Executed:** 
 
 ```cmd
 wmic cpu get Name, NumberOfCores, MaxClockSpeed
@@ -232,7 +232,7 @@ The reported AMD Ryzen 7 1700X at 3.40 GHz was not identified as the primary per
 
 **Action Performed:** Collected information about the total amount of installed physical RAM.
 
-**Command:**
+**Command Executed:**
 
 ```cmd
 systeminfo | findstr /C:"Total Physical Memory"
@@ -256,7 +256,7 @@ The initial memory inventory supported the need to examine actual RAM utilizatio
 
 **Action Performed:** Collected information about the workstation's logical drives, total capacity, and available free space.
 
-**Command:**
+**Command Executed:**
 
 ```cmd
 wmic logicaldisk get Caption, Size, FreeSpace
@@ -281,7 +281,7 @@ Although disk capacity alone does not establish storage performance, the availab
 
 **Action Performed:** Collected information about the available physical storage devices, including device identifiers, media type, and reported capacity.
 
-**Command:**
+**Command Executed:**
 
 ```cmd
 powershell "Get-PhysicalDisk | Select-Object DeviceId, MediaType, Size"
@@ -303,7 +303,7 @@ The recorded environment describes an 80 GB virtual SSD. Because the device is p
 
 **Action Performed:** Collected the operating system name and version installed on the workstation.
 
-**Command:**
+**Command Executed:**
 
 ```cmd
 systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
@@ -352,3 +352,256 @@ The screenshots support the conclusion that memory pressure was present. They do
 <img width="858" height="644" alt="img-06" src="https://github.com/user-attachments/assets/5d093201-8e3e-4f96-85db-62a538af075e" />
 
 <img width="858" height="644" alt="img-07" src="https://github.com/user-attachments/assets/f68371a3-0112-4b4f-bd7e-5346f13e68c9" />
+
+---
+
+## EV-07 — Temporary Directory Audit
+
+**Action Performed:** Inspected Windows temporary directories before executing the maintenance procedure.
+
+The reviewed locations included:
+
+* The current user's %TEMP% directory.
+* C:\Windows\Temp.
+* C:\Windows\Prefetch.
+
+**Technical Significance:** Reviewing temporary directories before cleanup provides evidence of the maintenance scope and helps identify potential temporary-file accumulation.
+
+Temporary files and prefetch data should not automatically be treated as the root cause of memory saturation. Cleanup was performed as a maintenance action alongside the primary hardware remediation.
+
+**Evidence File:**
+
+<img width="858" height="644" alt="img-08" src="https://github.com/user-attachments/assets/0706e312-90c7-4828-946f-5d8635cef20e" />
+
+---
+
+## EV-08 — PowerShell System Maintenance
+
+**Action Performed:** Executed a PowerShell maintenance routine to remove files from the user temporary directory, the Windows temporary directory, and the Windows prefetch directory.
+
+**Commands Executed:**
+
+```powershell
+Remove-Item -Path "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+Remove-Item -Path "C:\Windows\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
+
+Remove-Item -Path "C:\Windows\Prefetch\*" -Recurse -Force -ErrorAction SilentlyContinue
+```
+
+**Technical Significance:** The commands attempt to remove files within the specified directories, including files in subdirectories, while suppressing errors.
+
+Some files may remain because they are in use or protected by the operating system. The commands do not establish that all temporary data was successfully removed.
+
+The commands should be executed only with appropriate authorization and permissions. A production maintenance procedure should also account for application state, active processes, recovery requirements, and organizational change-control policies.
+
+The routine represents a maintenance action rather than a substitute for hardware remediation.
+
+**Evidence File:**
+
+<img width="858" height="644" alt="img-09" src="https://github.com/user-attachments/assets/843c1192-621b-454a-8bd8-8b3ecf5c95b2" />
+
+---
+
+## EV-09 — Physical RAM Upgrade
+
+**Action Performed:** Powered off the workstation and increased installed memory capacity from 4 GB to 8 GB.
+
+**Before Upgrade:** 4,096 MB (4 GB).
+
+**After Upgrade:** 8,192 MB (8 GB).
+
+**Capacity Increase:** 100%.
+
+**Technical Significance:** Increasing physical memory provided additional capacity for concurrent application workloads and reduced the likelihood that normal multitasking would exhaust available RAM.
+
+The upgrade directly addressed the principal limitation identified during the initial investigation.
+
+After the hardware change, the system was evaluated under the reported multitasking workload to compare memory utilization and responsiveness.
+
+**Evidence File:**
+
+<img width="782" height="518" alt="img-10" src="https://github.com/user-attachments/assets/1811100f-0c3d-4fd3-92f1-7e17021061b5" />
+
+---
+
+## EV-10 — Post-Service Validation and Performance Comparison
+
+**Action Performed:** Compared the recorded pre-service and post-service resource utilization indicators.
+
+### Before-and-After Comparison
+
+| **Evaluation Metric** | **Before Service** | **After Service** | **Technical Result** |
+|:---:|:---:|:---:|:---:|
+| Total RAM | 4.0 GB | 8.0 GB | Capacity increased by 100% |
+| RAM Usage During Multitasking | Approximately 3.5 GB (87%-90%) | Approximately 4.4 GB (55%) | Lower utilization relative to installed capacity |
+| Available Memory | Approximately 0.5 GB | Approximately 3.6 GB | Substantially more memory headroom |
+| CPU Behavior | Reported spikes from 19% to 100% | Reported as stabilized | Improved observed responsiveness |
+| Application Responsiveness | Frequent freezes and delays | Reported as improved | Incident symptoms reported as resolved |
+
+**Technical Interpretation:**
+The workstation's installed RAM doubled from 4 GB to 8 GB.
+
+The post-service observation recorded approximately 4.4 GB of memory in use, corresponding to approximately 55% of the installed capacity, with approximately 3.6 GB available.
+
+The increased capacity provided greater headroom for Excel, Teams, Edge, and background processes.
+
+The reported elimination of interface freezes is consistent with the removal of the principal memory constraint. However, the comparison is based on recorded observations rather than a controlled benchmark, so it should not be interpreted as proof that every performance variation was caused by RAM alone.
+
+**Evidence File:** 
+
+<img width="858" height="643" alt="img-11" src="https://github.com/user-attachments/assets/737470b5-cea4-4870-bcfa-de4ee0011f88" />
+
+---
+
+## 🛠️ Troubleshooting and Root Cause Analysis
+
+### 1. Physical Memory Saturation
+
+**Reported Issue:** The workstation became significantly less responsive when Excel, Teams, and Edge were used simultaneously.
+
+**Assessment:** The initial configuration contained 4 GB of RAM, with approximately 3.5 GB in use during the observed workload.
+
+**Root Cause:** Insufficient physical memory capacity for the employee's simultaneous application workload was identified as the primary performance constraint.
+
+Corrective Action: Increased installed RAM to 8 GB.
+
+**Validation:** Post-service observations showed approximately 4.4 GB in use out of 8 GB installed, leaving approximately 3.6 GB available.
+
+### 2. Processor Utilization Spikes
+
+**Reported Issue:** CPU utilization varied significantly during periods of system instability.
+
+**Assessment:** The recorded CPU spikes coincided with high memory utilization, but the available screenshots do not independently establish their exact cause.
+
+**Corrective Action:** Increased RAM capacity and reassessed system behavior under the multitasking workload.
+
+**Validation:** Post-service observations reported more stable behavior and improved responsiveness.
+
+### 3. Storage Capacity
+
+**Reported Issue:** Storage was considered as a possible contributor to the system's reduced responsiveness.
+
+**Assessment:** The inventory reported 71.9 GB free on an 80 GB virtual SSD.
+
+**Conclusion:** Low free-space capacity was not identified as the primary cause. Actual storage latency and the underlying virtual storage configuration were not independently benchmarked.
+
+### 4. Temporary Files and Prefetch Data
+
+**Reported Issue:** Temporary data was included in the maintenance assessment.
+
+**Assessment:** Temporary directories were inspected before cleanup.
+
+**Corrective Action:** Executed the documented PowerShell cleanup commands.
+
+**Conclusion:** Cleanup was performed as routine maintenance. The available evidence does not establish that temporary files were a primary cause of RAM saturation.
+
+### Root Cause Summary
+
+The primary issue was insufficient physical memory for the employee's concurrent application workload.
+
+The 4 GB configuration operated with limited memory headroom while Microsoft Excel, Microsoft Teams, and Microsoft Edge were running together. The RAM upgrade to 8 GB addressed this limitation, while PowerShell cleanup provided additional routine maintenance.
+
+---
+
+## 🛡️ Preventive Recommendations to the User
+
+The following measures were recommended to reduce the likelihood of recurring performance problems.
+
+### 1. Browser Tab Management
+
+Close inactive Microsoft Edge tabs when participating in Microsoft Teams meetings or processing large Excel reports.
+
+**Expected Benefit:** Reduces unnecessary browser resource consumption during demanding multitasking sessions.
+
+### 2. Scheduled Temporary-File Maintenance
+
+Use Windows Storage Sense where supported by the operating system and organizational configuration.
+
+**Expected Benefit:** Helps manage eligible temporary files and storage usage without requiring repeated manual cleanup.
+
+Storage Sense manages storage-related files; it should not be considered a solution for insufficient physical memory.
+
+### 3. Monitor Resource Utilization
+
+Use Windows Task Manager to review memory and CPU utilization when performance degradation recurs.
+
+**Expected Benefit:** Helps determine whether memory pressure, CPU saturation, or another resource limitation is present.
+
+### 4. Review Operating System Lifecycle
+
+Evaluate an appropriate supported Windows operating system configuration or applicable extended security coverage.
+
+**Expected Benefit:** Separates long-term security and support requirements from the immediate performance remediation.
+
+Windows 10 version 22H2 reached the end of standard support on October 14, 2025.
+
+---
+
+## 🧠 Lessons Learned
+
+This lab reinforces several practical concepts related to workstation troubleshooting and IT support.
+
+### 1. Diagnose Before Replacing Hardware
+
+CPU, RAM, storage, and operating system information should be collected before selecting a corrective action. A structured inventory helps narrow down the likely causes of performance degradation.
+
+### 2. High RAM Utilization Must Be Interpreted in Context
+
+High memory utilization is not automatically a fault. However, when it coincides with limited available memory and application freezes, it provides a strong reason to investigate memory pressure.
+
+### 3. Software Maintenance and Hardware Upgrades Solve Different Problems
+
+Removing temporary files may help with storage housekeeping, but it does not increase physical RAM capacity. The corrective action should address the actual resource limitation.
+
+### 4. Post-Service Validation Is Essential
+
+A hardware change should be followed by a comparison of installed capacity, resource utilization, available memory, and application responsiveness.
+
+### 5. Record Evidence and Distinguish Observations from Conclusions
+
+Screenshots and terminal output support the technical assessment. They should be used to distinguish directly observed facts from interpretations about paging, CPU behavior, and the underlying cause of freezes.
+
+### 6. Preventive Guidance Supports Long-Term Stability
+
+Browser tab management, resource monitoring, and scheduled storage maintenance help users manage resource consumption and identify recurring issues earlier.
+
+### Key Takeaway
+
+Effective IT troubleshooting combines hardware inventory, resource monitoring, root cause analysis, appropriate corrective actions, and post-service validation. The goal is not simply to clean a workstation or replace a component, but to resolve the documented issue and establish a defensible technical record.
+
+---
+
+## ✅ Final Result
+
+The performance optimization procedure for ticket `INC-2026-8942` addressed the reported workstation slowness and application freezes.
+
+The investigation identified insufficient physical memory as the primary performance constraint. The workstation's installed RAM was increased from 4 GB to 8 GB, and the documented PowerShell maintenance routine was executed.
+
+Post-service observations recorded approximately **4.4 GB of RAM usage out of 8 GB installed**, corresponding to approximately **55% utilization**, with approximately **3.6 GB available**.
+
+The recorded result was improved responsiveness and elimination of the observed interface freezes under the reported workload.
+
+## Technical Assessment Summary
+
+| **Requirement** | **Documented Result** | **Status** |
+|:---:|:---:|:---:|
+| Incident documentation | Symptoms, priority, SLA, and ticket dates recorded | `DOCUMENTED` |
+| Hardware inventory | CPU, RAM, storage, and OS information collected | `COMPLETED` |
+| Resource utilization analysis | High RAM utilization observed | `DOCUMENTED` |
+| Root cause identification | Insufficient RAM identified as the primary constraint | `IDENTIFIED` |
+| Temporary-file maintenance | PowerShell cleanup commands executed | `PERFORMED` |
+| RAM upgrade | Capacity increased from 4 GB to 8 GB | `COMPLETED` |
+| Post-service validation | Lower relative RAM utilization and improved responsiveness reported | `VALIDATED` |
+| Preventive recommendations | Browser management and storage maintenance guidance documented | `DOCUMENTED` |
+| Ticket closure | Ticket marked resolved and closed | `RESOLVED` / `CLOSED` |
+
+## Final Assessment
+
+The corrective actions addressed the primary resource limitation identified during the investigation. The increased memory capacity provided additional headroom for concurrent applications, while the maintenance procedure supported routine system housekeeping.
+
+The evidence supports the documented resolution of the reported incident. It does not establish a controlled performance benchmark or independently prove that every CPU spike was caused by memory paging.
+
+## Overall Lab Status
+
+`WORKSTATION PERFORMANCE TROUBLESHOOTING AND RAM UPGRADE — RESOLVED / CLOSED`
