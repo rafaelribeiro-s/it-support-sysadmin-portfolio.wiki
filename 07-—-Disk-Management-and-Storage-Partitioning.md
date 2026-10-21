@@ -275,3 +275,23 @@ The partition sizes were adjusted according to the maximum disk space reported b
 
 ---
 
+## EV 06: Partition Verification in File Explorer
+
+**Action Performed:** Opened File Explorer in Windows 11 and accessed `This PC` to inspect the storage volumes listed under `Devices and drives`. The USB flash drive was examined to verify that the three volumes created during the partitioning process were displayed and accessible through File Explorer.
+
+**Observed Result:** The `Devices and drives` section displayed the available storage volumes associated with the USB flash drive. The partition labels, drive letters, and reported capacities were visually inspected to confirm that the device reflected the intended three-volume configuration:
+
+- **MEDIA:** Dedicated to photographs, videos, screen recordings, and visual evidence.
+- **APPLICATIONS:** Dedicated to software installers, portable utilities, diagnostic tools, and related application files.
+- **DOCUMENTS:** Dedicated to technical documentation, PDFs, office files, spreadsheets, and reports.
+
+The displayed volume information provides visual confirmation of the partition configuration presented by Windows. The actual drive letters and capacity values correspond to those visible in the captured screenshot.
+
+**Technical Significance:** This verification provides supporting evidence that the three volumes created during the partitioning process are recognized by Windows 11 and are visible in File Explorer under `This PC`. It confirms that the volumes are presented as separate storage locations, facilitating access to and organization of files according to their intended purposes.
+
+Although File Explorer confirms the visibility of the volumes and displays their reported capacities, it does not independently verify the underlying partition boundaries or confirm that each volume uses its intended file system. These details can be further validated through Disk Management or the volume properties, if required.
+
+**Evidence File:**
+
+<img width="784" height="591" alt="14-thispc-devices-and-drives-partition" src="https://github.com/user-attachments/assets/d627a364-5077-41e7-b14f-2008b796c243" />
+
