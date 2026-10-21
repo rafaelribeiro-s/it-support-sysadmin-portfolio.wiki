@@ -73,7 +73,7 @@ The implementation must be limited to the designated removable USB device. The w
 
 ## 📩 Help Desk Ticket Description
 
-* **Ticket:** SR-807014
+* **Ticket:** `SR-807014`
 * **Subject:** torage Configuration — Removable Media Partitioning and Volume Validation
 * **Priority:** Normal
 
@@ -241,3 +241,37 @@ The operation was performed on the designated removable USB device. The disk ide
 ---
 
 ## EV 05: Partition Planning and New Simple Volume Creation
+
+**Action Performed:** Developed a three-volume partitioning plan for the SanDisk Ultra USB 3.0 flash drive based on its advertised capacity of 32 GB and the storage capacity reported by Windows. Although Windows displays a capacity of 28.64 GB, the New Simple Volume Wizard indicates a maximum available disk space of 29,326 MB. The partitioning plan was therefore adjusted to reflect the capacity available during volume creation, resulting in three dedicated volumes for media files, application-related files, and technical documentation.
+
+### Planned Storage Configuration:
+
+| **Volume** | **Intended Purpose** | **Allocation** | **Approximate Size** | **File System** |
+|:---:|:---:|:---:|:---:|:---:|
+| Images & Videos | Photographs, videos, screen recordings, and visual evidence | 50% | 14.32 GB | exFAT |
+| Applications | Installers, portable utilities, diagnostic tools, and software packages | 31.25% | 9.84 GB | NTFS |
+| Documents | PDFs, office documents, spreadsheets, presentations, and technical reports | 18.75% | 4.48 GB | NTFS |
+| **Total** | **Three-volume storage configuration** | **100%** | **28.64 GB** | **—** |
+
+**Technical Significance:** Dividing the USB storage into three dedicated volumes provides a structured approach to removable-media organization. The `MEDIA (M:)` volume is allocated the largest share of storage to accommodate potentially large video files, photographs, and screen recordings. The `APPLICATIONS (A:)` volume provides dedicated space for software installers, portable utilities, and diagnostic tools, while the `DOCUMENTS (F:)` volume is intended for technical references, reports, and office files.
+
+The selected file systems reflect the intended Windows-oriented workflow. exFAT supports large files and cross-platform removable-storage use, making it suitable for the MEDIA volume. NTFS provides Windows-specific file-system features suitable for the APPLICATIONS and DOCUMENTS volumes.
+
+The partition sizes were adjusted according to the maximum disk space reported by the New Simple Volume Wizard, which displays 29,326 MB, rather than relying solely on the capacity displayed in the Disk Management overview. The resulting allocation consists of 14.32 GB for **MEDIA (M:)**, 9.84 GB for **APPLICATIONS (A:)**, and 4.48 GB for **DOCUMENTS (F:)**. Minor differences between displayed capacities and calculated sizes may result from unit conversion, partition alignment, file-system overhead, and the way Windows reports storage capacity.
+
+**Evidence File:**
+
+<img width="752" height="595" alt="08-new-simple-context-menu" src="https://github.com/user-attachments/assets/ed6df502-210f-414a-9a44-8941d6a857f7" />
+
+<img width="497" height="391" alt="09-new-simple-volume-partition" src="https://github.com/user-attachments/assets/3532e17a-c306-4ef4-acf3-9b033a5e8a42" />
+
+<img width="497" height="391" alt="10-new-simple-volume-drive-letter" src="https://github.com/user-attachments/assets/d06a18de-5e4a-4231-a024-5b2cc3a08b19" />
+
+<img width="497" height="391" alt="11-new-simple-volume-format-partition" src="https://github.com/user-attachments/assets/7fd23c4f-f909-4b0e-b297-d3dd60cd7398" />
+
+<img width="497" height="391" alt="12-completing-new-simple-volume" src="https://github.com/user-attachments/assets/102ce6ce-c9d7-48be-b273-7379ed14db33" />
+
+<img width="752" height="595" alt="13-disk-management-disk1-partition" src="https://github.com/user-attachments/assets/6d47d215-0443-47cc-9778-aa1b9d611f01" />
+
+---
+
