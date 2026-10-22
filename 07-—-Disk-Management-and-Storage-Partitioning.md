@@ -35,10 +35,10 @@ This case study represents a simulated enterprise IT support assignment created 
 
 ## 🛠️ IT Support Assignment
 
-* **Asigned Analyst:** Rafael Ribeiro
+* **Assigned Analyst:** Rafael Ribeiro
 * **Role:** IT Support & Systems Administrator
 * **Assignment Type:** Removable Storage Configuration and Validation
-* **Ticket Reference:** `SR-80715`
+* **Ticket Reference:** `SR-807014`
 
 ### Assignment Description
 
@@ -74,7 +74,7 @@ The implementation must be limited to the designated removable USB device. The w
 ## 📩 Help Desk Ticket Description
 
 * **Ticket:** `SR-807014`
-* **Subject:** torage Configuration — Removable Media Partitioning and Volume Validation
+* **Subject:** Storage Configuration — Removable Media Partitioning and Volume Validation
 * **Priority:** Normal
 
 ### Request
@@ -249,8 +249,8 @@ The operation was performed on the designated removable USB device. The disk ide
 | **Volume** | **Intended Purpose** | **Allocation** | **Approximate Size** | **File System** |
 |:---:|:---:|:---:|:---:|:---:|
 | Images & Videos | Photographs, videos, screen recordings, and visual evidence | 50% | 14.32 GB | exFAT |
-| Applications | Installers, portable utilities, diagnostic tools, and software packages | 31.25% | 9.84 GB | NTFS |
-| Documents | PDFs, office documents, spreadsheets, presentations, and technical reports | 18.75% | 4.48 GB | NTFS |
+| Applications | Installers, portable utilities, diagnostic tools, and software packages | 34.36% | 9.84 GB | NTFS |
+| Documents | PDFs, office documents, spreadsheets, presentations, and technical reports | 15.64% | 4.48 GB | NTFS |
 | **Total** | **Three-volume storage configuration** | **100%** | **28.64 GB** | **—** |
 
 **Technical Significance:** Dividing the USB storage into three dedicated volumes provides a structured approach to removable-media organization. The `MEDIA (M:)` volume is allocated the largest share of storage to accommodate potentially large video files, photographs, and screen recordings. The `APPLICATIONS (A:)` volume provides dedicated space for software installers, portable utilities, and diagnostic tools, while the `DOCUMENTS (F:)` volume is intended for technical references, reports, and office files.
@@ -299,7 +299,7 @@ Although File Explorer confirms the visibility of the volumes and displays their
 
 ## 🛠️ Troubleshooting
 
-he troubleshooting process for this lab focused on identifying the correct removable storage device, validating the available disk capacity, managing the existing volume, and confirming that the resulting storage layout matched the intended configuration.
+The troubleshooting process for this lab focused on identifying the correct removable storage device, validating the available disk capacity, managing the existing volume, and confirming that the resulting storage layout matched the intended configuration.
 
 The documented workflow emphasized data-protection precautions, verification of the target disk before destructive operations, and the distinction between volume visibility and full storage validation.
 
@@ -522,20 +522,20 @@ The original storage layout consisted of a single FAT32 primary partition labele
 
 ### Final Assessment
 
-The documented workflow demonstrates the principal stages of a removable-storage reconfiguration task: inspecting the initial device, assessing data-preservation requirements, deleting the existing volume, reviewing unallocated space, planning a new partition layout, and inspecting the resulting volumes.
+The documented implementation established a three-volume storage layout on the designated SanDisk Ultra USB 3.0 flash drive using Windows Disk Management.
 
-The intended final configuration consists of three logical volumes:
+The final Disk Management view provides evidence of the partition layout, volume labels, drive letters, reported capacities, and file systems. The File Explorer view provides complementary evidence that the resulting volumes are presented as separate storage locations in Windows 11.
+
+The resulting configuration separates the intended data categories into:
 
 * **MEDIA (M:)** — photographs, videos, screen recordings, and visual evidence.
 * **APPLICATIONS (A:)** — application installers, portable utilities, and diagnostic tools.
 * **DOCUMENTS (F:)** — technical references, PDFs, office documents, and reports.
 
-The written evidence indicates that the three-volume layout was presented in File Explorer. To substantiate a complete pass against all technical objectives, the final Disk Management view or the individual volume properties should also confirm the actual sizes, drive letters, labels, file systems, and reported health status.
+The documented workflow also demonstrates the importance of verifying the target device, confirming data-preservation requirements, reviewing available capacity, and validating the resulting configuration after making destructive storage changes.
 
-This distinction preserves the integrity of the lab documentation: the implementation steps can be documented as completed where supported by the recorded observations, while properties that are not independently established remain identified as requiring verification.
+The final assessment is based on the properties visible in the captured evidence. Any differences between planned and displayed capacity values should be interpreted using consistent units and documented rounding.
 
 ### Overall Lab Status
 
-`DISK MANAGEMENT AND THREE-VOLUME PARTITIONING — IMPLEMENTATION DOCUMENTED; FINAL CONFIGURATION VALIDATION REQUIRED`
-
-The lab demonstrates a structured Windows storage-management workflow and highlights the importance of data protection, deliberate partition planning, appropriate file-system selection, and evidence-based validation.
+`DISK MANAGEMENT AND STORAGE PARTITIONING — IMPLEMENTATION AND CONFIGURATION VALIDATION COMPLETED`
