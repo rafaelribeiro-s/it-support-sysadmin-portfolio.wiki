@@ -397,7 +397,7 @@ These outcomes are related but are not interchangeable. A volume can appear in F
 
 **Related Evidence:** `EV-05`, `EV-06`
 
-**Resolution Status: `VOLUME VISIBILITY DOCUMENTED; FULL CONFIGURATION VALIDATION DEPENDS ON CAPTURED DETAILS`
+**Resolution Status:** `VOLUME VISIBILITY DOCUMENTED; FULL CONFIGURATION VALIDATION DEPENDS ON CAPTURED DETAILS`
 
 ### Troubleshooting Summary
 
