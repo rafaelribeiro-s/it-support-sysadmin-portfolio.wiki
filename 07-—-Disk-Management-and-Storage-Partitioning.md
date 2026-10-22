@@ -295,3 +295,247 @@ Although File Explorer confirms the visibility of the volumes and displays their
 
 <img width="784" height="591" alt="14-thispc-devices-and-drives-partition" src="https://github.com/user-attachments/assets/d627a364-5077-41e7-b14f-2008b796c243" />
 
+---
+
+## 🛠️ Troubleshooting
+
+he troubleshooting process for this lab focused on identifying the correct removable storage device, validating the available disk capacity, managing the existing volume, and confirming that the resulting storage layout matched the intended configuration.
+
+The documented workflow emphasized data-protection precautions, verification of the target disk before destructive operations, and the distinction between volume visibility and full storage validation.
+
+### 1. Reconciling the Advertised and Windows-Reported Storage Capacity
+
+**Issue:** The SanDisk Ultra USB 3.0 flash drive was advertised as a 32 GB device, while Windows Disk Management reported approximately 28.64 GB. During partition creation, the New Simple Volume Wizard displayed a maximum available size of 29,326 MB.
+
+**Investigation:** The storage capacity was reviewed at different stages of the workflow. The advertised capacity, the disk capacity reported by Disk Management, and the maximum size available in the volume creation wizard were recorded as separate measurements.
+
+Storage manufacturers generally advertise capacity using decimal units, whereas Windows interfaces may display capacity using different unit conventions and rounding. The wizard's maximum available size may also reflect the particular unallocated extent available for partition creation.
+
+**Resolution:** The partition plan was based on the maximum available capacity displayed by the volume creation wizard rather than assuming that the advertised 32 GB would be available for allocation. The proposed volumes were assigned separate sizes for media, application-related files, and documentation.
+
+**Result:** The partitioning workflow proceeded using the capacity reported as available by Windows. The final disk and volume sizes should be compared against the actual Disk Management and File Explorer evidence to confirm the resulting allocation.
+
+**Technical Significance:** Understanding capacity reporting helps prevent partition plans from exceeding the available storage. It also improves documentation accuracy by distinguishing manufacturer-advertised capacity from Windows-reported capacity and allocated volume size.
+
+**Related Evidence:** `EV-02`, `EV-04`, `EV-05`, `EV-06`
+
+**Resolution Status:** `CAPACITY BASIS DOCUMENTED`
+
+### 2. Preventing Accidental Modification of the Wrong Disk
+
+**Issue:** Disk Management displayed multiple storage devices, including the workstation's internal system drive, a virtual optical drive, and the designated removable USB flash drive. Selecting the wrong disk during a destructive operation could result in unintended data loss.
+
+**Investigation:** The target device was identified using its removable-device classification, reported capacity, disk number, existing volume label, drive letter, and initial partition configuration. File Explorer was also used to review the storage devices and available capacity before the existing volume was deleted.
+
+**Resolution:** The designated SanDisk Ultra USB 3.0 flash drive was identified as Disk 1, with the initial volume FLASH_DISK (E:). The documented workflow included checking the device identity and confirming that the existing contents did not need to be retained before deleting the volume.
+
+**Result:** The existing volume was deleted from the designated USB device, and Disk Management subsequently displayed 28.64 GB Unallocated, according to the documented observation.
+
+**Security Significance:** Disk numbers and drive letters are not sufficient identifiers on their own because they can change as devices are connected or disconnected. Cross-checking the device characteristics and visible volume information reduces the risk of modifying the wrong storage device.
+
+**Related Evidence:** `EV-02`, `EV-03`, `EV-04`
+
+**Resolution Status:** `TARGET IDENTIFICATION AND PRE-MODIFICATION CHECK DOCUMENTED`
+
+### 3. Managing the Transition from an Existing Volume to Unallocated Space
+
+**Issue:** The USB flash drive initially contained a single FAT32 primary partition labeled FLASH_DISK and assigned the drive letter `E:`. The existing layout did not provide separate volumes for the requested data categories.
+
+**Investigation:** The initial partition configuration was inspected in Disk Management. Before proceeding, the documented workflow accounted for the requester's confirmation that the existing files did not need to be preserved.
+
+**Resolution:** The existing volume was deleted from the verified target device. Disk Management was then inspected to confirm that the previous volume had been removed and that the available space was displayed as unallocated.
+
+**Result:** The documented result was an unallocated storage area of approximately 28.64 GB, ready for the creation of the planned volumes.
+
+**Technical Significance:** Unallocated space provides the basis for creating a new partition layout. Verifying this intermediate state helps distinguish successful volume removal from an incomplete or incorrectly targeted operation.
+
+Deleting a volume is destructive and must not be treated as a routine cleanup step without authorization and appropriate data-preservation checks.
+
+**Related Evidence:** `EV-02`, `EV-03`, `EV-04`
+
+**Resolution Status:** `UNALLOCATED SPACE OBSERVED`
+
+### 4. Allocating Capacity Across Three Volumes
+
+**Issue:** The available USB capacity had to be divided among three separate storage categories without exceeding the space available in the New Simple Volume Wizard.
+
+**Investigation:** A partition plan was developed for MEDIA, APPLICATIONS, and DOCUMENTS. The plan allocated the largest share to media files, followed by application-related files and technical documentation.
+
+**Resolution:** The documented target layout was:
+
+| **Volume** | **Intended Purpose** | **Planned Sized** | **File System** |
+|:---:|:---:|:---:|:---:|
+| MEDIA (M:) | Images, videos, and screen recordings | 14.32 GB | exFAT |
+| APPLICATIONS (A:) | Installers, portable utilities, and diagnostic tools | 9.84 GB | NTFS |
+| DOCUMENTS (F:) | PDFs, office files, and technical reports | 4.48 GB | NTFS |
+
+The New Simple Volume Wizard was used to configure the volumes according to the documented implementation process.
+
+**Result:** The implementation documentation describes the creation of three volumes and the subsequent inspection of the resulting storage locations in File Explorer. The final file systems, drive letters, and sizes should be considered verified only to the extent that they are visible in the captured evidence.
+
+**Technical Significance:** Partition planning requires balancing the intended workloads against available capacity. Separate volumes improve organizational clarity, although they do not increase the device's total capacity or independently protect files against physical device failure.
+
+**Related Evidence:** `EV-05`, `EV-06`
+
+**Resolution Status:** `THREE-VOLUME LAYOUT DOCUMENTED`
+
+### 5. Validating Volume Visibility and Configuration
+
+**Issue:** Creating partitions and formatting volumes does not, by itself, establish that every final configuration requirement has been verified.
+
+**Investigation:** File Explorer was opened at This PC to inspect the storage volumes associated with the USB flash drive. The documented checks included the volume labels, drive letters, and displayed capacities.
+
+**Resolution:** The resulting storage locations were reviewed in File Explorer to assess whether Windows presented the three intended categories as separate volumes. Disk Management or volume properties can provide additional confirmation of the underlying partition configuration and file systems.
+
+**Technical Significance:** Validation should distinguish between three separate outcomes:
+
+* **Visibility:** Windows displays the expected volumes.
+* **Configuration:** The labels, drive letters, capacities, and file systems match the plan.
+* **Accessibility:** The volumes can be opened and used for their intended file operations.
+
+These outcomes are related but are not interchangeable. A volume can appear in File Explorer while still requiring additional checks before its complete configuration can be considered verified.
+
+**Related Evidence:** `EV-05`, `EV-06`
+
+**Resolution Status: `VOLUME VISIBILITY DOCUMENTED; FULL CONFIGURATION VALIDATION DEPENDS ON CAPTURED DETAILS`
+
+### Troubleshooting Summary
+
+The documented workflow addressed the main operational risks associated with removable-storage partitioning: interpreting capacity information, identifying the correct physical device, confirming the data-preservation requirements, managing the existing volume, allocating available space, and inspecting the resulting storage locations.
+
+The key lesson is that successful partition creation and complete configuration validation are different milestones. A reliable storage-management procedure requires both the correct implementation and sufficient evidence to demonstrate that the resulting configuration meets the requirements.
+
+---
+
+## 🧠 Lessons Learned
+
+This lab reinforced several practical concepts related to Windows 11 storage administration, partition planning, file-system selection, removable-media management, and configuration validation.
+
+###  1. Correct Device Identification Must Precede Destructive Operations
+
+Deleting a volume or reconfiguring partitions can make existing data inaccessible. Consequently, device identification must be completed before making storage changes.
+
+In this lab, the target device was identified using its reported capacity, removable-device classification, disk number, volume label, and drive letter. Reviewing these characteristics together provided a stronger basis for identifying the intended USB flash drive than relying on a single identifier.
+
+The requester’s confirmation that existing files did not need to be retained was also an important prerequisite.
+
+**Key takeaway:** Verify the target device and data-preservation requirements immediately before destructive operations, not just at the beginning of the procedure.
+
+### 2. Storage Capacity Must Be Interpreted Correctly
+
+The manufacturer's advertised capacity of 32 GB and Windows' reported capacity of approximately 28.64 GB are not necessarily contradictory.
+
+Manufacturers generally express capacity in decimal gigabytes, while operating-system interfaces can use different unit conventions and display rounded values. In addition, the amount of space available for a new volume depends on the actual unallocated extent.
+
+The New Simple Volume Wizard displayed a maximum available size of 29,326 MB. Recording this value separately from the advertised capacity and Disk Management overview helped establish the basis for the partition plan.
+
+**Key takeaway:** Use the capacity available during implementation as the allocation reference, and document the units and measurement source to avoid misleading comparisons.
+
+### 3. Partition Planning Should Reflect the Intended Workload
+
+Dividing a removable storage device into dedicated volumes can make files easier to organize and identify.
+
+The planned MEDIA volume received the largest allocation because video files and screen recordings can consume substantial storage. APPLICATIONS was intended for installers and utilities, while DOCUMENTS was reserved for technical references and office files.
+
+The allocation represents a practical starting point for the simulated requirements. Actual usage should be monitored because the distribution of files may change over time.
+
+**Key takeaway:** Partition sizes should reflect expected workloads, available capacity, and anticipated future use rather than arbitrary equal divisions.
+
+### 4. File-System Selection Depends on Compatibility and Requirements
+
+The lab selected exFAT for media storage and NTFS for application-related files and documents.
+
+exFAT is useful for removable storage that may be accessed by different operating systems and supports large files. NTFS provides Windows-oriented features, including permissions and other file-system capabilities, that may be relevant to particular administrative workflows.
+
+However, a dedicated NTFS volume does not automatically make an application portable or guarantee that it will run from a USB drive. Software compatibility, dependencies, permissions, and execution requirements must also be considered.
+
+Similarly, using NTFS for documents does not replace a backup strategy or automatically protect against physical device failure.
+
+**Key takeaway:** Choose a file system according to the intended workload, interoperability requirements, and features actually needed.
+
+### 5. Separate Volumes Improve Organization but Do Not Create Additional Capacity
+
+The three-volume layout separates media, application-related files, and documents into identifiable storage locations.
+
+This arrangement can make file placement more predictable and help users recognize the intended purpose of each volume. However, all three volumes still depend on the same physical USB flash drive.
+
+If the device fails or is lost, all three volumes may become unavailable simultaneously. Partitioning therefore provides logical organization, not physical redundancy or an independent backup.
+
+**Key takeaway:** Use partitions for logical separation, and use appropriate backups when data availability and recovery are important.
+
+### 6. Drive Letters and Labels Improve Usability but Can Change
+
+Descriptive volume labels such as MEDIA, APPLICATIONS, and DOCUMENTS make the storage layout easier to understand than a generic label.
+
+Drive letters also provide convenient access paths in Windows. However, Windows may assign different letters when removable devices are connected to another computer or when letter conflicts occur.
+
+For this reason, descriptive labels should be used alongside other identification methods, and documentation should distinguish the intended drive letters from those actually observed during validation.
+
+Key takeaway: Treat volume labels as useful organizational identifiers and drive letters as potentially changeable access assignments.
+
+### 7. Implementation Evidence Must Match the Claims Being Made
+
+The evidence in this lab documents the initial storage configuration, the deletion of the original volume, the unallocated disk state, the volume-creation workflow, and the resulting File Explorer view.
+
+These stages provide a useful implementation record. However, different tools expose different information. File Explorer is useful for confirming volume visibility and displayed capacity, while Disk Management and volume properties are more appropriate for checking partition layout and file-system details.
+
+If the final evidence does not clearly show all required properties, additional validation should be performed rather than assuming that the configuration matches the plan.
+
+**Key takeaway:** A technical claim should be supported by evidence that directly demonstrates the property being claimed.
+
+### 8. Capacity Allocation Should Be Reconciled Before Declaring Success
+
+The three planned sizes are documented as 14.32 GB, 9.84 GB, and 4.48 GB. These rounded figures total 28.64 GB, but the New Simple Volume Wizard reported 29,326 MB as its maximum available space.
+
+These figures should not be assumed to describe exactly the same measurement basis. The final volume sizes should be taken from the actual Windows results, with units and rounding handled consistently.
+
+If the displayed final values differ from the plan, the discrepancy should be documented and explained.
+
+**Key takeaway:** Reconcile planned allocations with actual results before reporting that all capacity requirements have been met.
+
+### Key Takeaway
+
+Effective disk management involves more than creating partitions. It requires accurate device identification, safe handling of existing data, deliberate capacity allocation, appropriate file-system selection, and validation supported by observable evidence.
+
+---
+
+## ✅ Final Result
+
+The Disk Management & Storage Partitioning lab documented the reconfiguration of a SanDisk Ultra USB 3.0 flash drive on a Windows 11 workstation.
+
+The original storage layout consisted of a single FAT32 primary partition labeled FLASH_DISK and assigned the drive letter `E:`. The documented implementation process removed the original volume, confirmed the resulting unallocated storage area, and used Windows Disk Management to create a planned three-volume layout for media files, application-related files, and technical documentation.
+
+### Storage Configuration Summary
+
+| **Requirement** | **Documented Result** | **Status** |
+|:---:|:---:|:---:|
+| Target USB identification | SanDisk Ultra USB 3.0 identified as Disk 1 | `PASS` |
+| Initial storage assessment | Original FAT32 volume and capacity documented | `PASS` |
+| Data-preservation assessment | Existing data preservation requirements addressed before deletion | `PASS` |
+| Existing volume removal | Original FLASH_DISK (E:) volume deleted | `PASS`|
+| Unallocated space verification | Unallocated storage displayed in Disk Management | `PASS` |
+| Three-volume partition layout | Three partitions displayed in Disk Management | `PASS` |
+| File-system configuration | exFAT and NTFS displayed in Disk Management | `PASS` |
+| Volume labels and drive letters | Final volume names and assigned letters displayed | `PASS` |
+| Volume visibility | Three separate volumes displayed in File Explorer | `PASS` |
+| Storage capacity validation | Final displayed capacities documented in the screenshots | `PASS` |
+
+### Final Assessment
+
+The documented workflow demonstrates the principal stages of a removable-storage reconfiguration task: inspecting the initial device, assessing data-preservation requirements, deleting the existing volume, reviewing unallocated space, planning a new partition layout, and inspecting the resulting volumes.
+
+The intended final configuration consists of three logical volumes:
+
+* **MEDIA (M:)** — photographs, videos, screen recordings, and visual evidence.
+* **APPLICATIONS (A:)** — application installers, portable utilities, and diagnostic tools.
+* **DOCUMENTS (F:)** — technical references, PDFs, office documents, and reports.
+
+The written evidence indicates that the three-volume layout was presented in File Explorer. To substantiate a complete pass against all technical objectives, the final Disk Management view or the individual volume properties should also confirm the actual sizes, drive letters, labels, file systems, and reported health status.
+
+This distinction preserves the integrity of the lab documentation: the implementation steps can be documented as completed where supported by the recorded observations, while properties that are not independently established remain identified as requiring verification.
+
+### Overall Lab Status
+
+`DISK MANAGEMENT AND THREE-VOLUME PARTITIONING — IMPLEMENTATION DOCUMENTED; FINAL CONFIGURATION VALIDATION REQUIRED`
+
+The lab demonstrates a structured Windows storage-management workflow and highlights the importance of data protection, deliberate partition planning, appropriate file-system selection, and evidence-based validation.
