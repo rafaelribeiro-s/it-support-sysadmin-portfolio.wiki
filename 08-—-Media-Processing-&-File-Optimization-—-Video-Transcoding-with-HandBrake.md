@@ -133,7 +133,24 @@ The practical exercise follows the graphical application workflow described in t
 
 ### Workstation and Application Configuration
 
-
+| **Component** | **Configuration** |
+|:---:|:---:|
+| Operating System | Windows 11 |
+| Application | HandBrake |
+| Application Source | Official HandBrake website |
+| Application URL | https://handbrake.fr/
+| Task Type | Video transcoding and media optimization |
+| Source Container Examples | MOV, MKV, or another supported input format |
+| Output Container | MP4 |
+| Video Encoder | H.264 (x264) |
+| Encoding mode | Constant Quality |
+| Initial RF Setting | 22 |
+| Resolution Limit | 1080p HD |
+| Example Scaled Dimensions | 1280 x 720 |
+| Example Aspect Ratio | 16:9 |
+| Example Frame Rate | 30 FPS |
+| Encoding Method | HandBrake graphical user interface | 
+| Validation Method | File properties and playback verification |
 
 The table records the intended laboratory configuration. The operating system used, HandBrake version, actual source filename, source properties, output destination, and final output measurements must be recorded from the practical exercise rather than assumed.
 
@@ -145,6 +162,17 @@ Before encoding, the technician must identify the selected source video and revi
 
 The initial assessment should record the following information where available:
 
+| **Property** | **Value to Record** |
+|:---:|:---:|
+| Source Filename | Actual source filename |
+| Source Format or Container | Actual source format |
+| Source File Size | Size reported by operating system |
+| Source Duration | Duration reported by the application or media properties |
+| Source Resolution | Actual source dimensions |
+| Source Frame Rate | Actual source frame rate |
+| Source Location | Directory containing the original video |
+| HandBrake Version | Installed application version |
+| Output Destination | Planned output directory and filename |
 
 The source file must be accessible and readable by HandBrake before the conversion process begins.
 
@@ -156,6 +184,16 @@ The source properties provide a baseline for evaluating the resulting output. An
 
 The initial encoding configuration follows the settings demonstrated in the training activity.
 
+| **Setting** | **Planned Value** | **Purpose** |
+|:---:|:---:|:---:|
+| Format | MP4 | Provide a widely supported output container |
+| Video Encoder | H.265(x264) | Balance compatibility and encoding efficiency |
+| Quality Mode | Constant Quality | Use quality-oriented encoding rather than a fixed target bitrate |
+| RF Value | 22 | Establish the initial quality setting |
+| Resolution Limit | 1080p HD | Limit the maximum output resolution when applicable |
+| Scaled Dimension | 1280 x 720 in the demonstrated example | Produce a 720p output in that configuration |
+| Frame Rate | 30 FPS in the demonstrated example | Define the example output frame rate |
+| Destination | User-selected directory | Control output storage location |
 
 These values establish the intended starting configuration, not a universal encoding profile.
 
