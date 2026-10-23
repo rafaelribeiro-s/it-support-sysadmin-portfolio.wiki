@@ -220,3 +220,87 @@ The frame rate should be reviewed against the source and target playback require
 #### Output validation
 
 The existence of an MP4 file is only the first validation step. Basic playback, expected content, duration, and relevant output properties must also be checked before the conversion is considered successful.
+
+---
+
+## 🛠️ Implementation & Evidence Documentation
+
+The video conversion will be performed using HandBrake on the designated workstation. The implementation follows a controlled sequence that begins with application and source-file verification, continues through output configuration and encoding, and ends with inspection of the resulting media file.
+
+The procedure is designed to produce an MP4 file with a documented encoding configuration and to provide sufficient evidence that the conversion was performed and the output was checked.
+
+### Implementation Workflow
+
+The implementation is organized into the following stages:
+
+| **Stage** | **Activity** | **Expected Evidence** |
+|:---:|:---:|:---:|
+| 1 | Verify HandBrake installation and launch the application | HandBrake interface and application version where available |
+| 2 | Load the source video using Open Source, File, or the appropriate source-selection option | Source selection interface and loaded source |
+| 3 | Inspect the source video and identify its properties | Source information displayed by HandBrake or the operating system |
+| 4 | Configure the output container in the Summary tab | Summary tab showing MP4 |
+| 5 | Configure the video encoder and quality settings in the Video tab | Video tab showing H.2654 (x264) and Constant Quality RF 22 |
+| 6 | Review resolution and scaling in the Dimensions tab | Dimensions tab showing the configured resolution limit and actual scaled dimensions |
+| 7 | Select the output filename and destination | Destination field showing the intended output path | 
+| 8 | Start encoding and monitor the process | Start Encode action and encoding status or completion evidence |
+| 9 | Locate the resulting output file | Output file visible in the destination directory |
+| 10 | Inspect the output properties and perform a playback check | File properties and evidence of successful playback |
+
+The screenshots must be captured from the actual laboratory environment. Where the interface differs between HandBrake versions or operating systems, the documentation should identify the relevant equivalent control instead of implying that every version uses an identical layout.
+
+### Pre-Conversion Checks
+
+Before starting the encoding process, the technician must:
+
+1. Confirm that the correct source video is loaded.
+2. Review the available source properties.
+3. Confirm that MP4 is selected as the output container.
+4. Confirm the intended video encoder and quality settings.
+5. Review the resolution, scaling, aspect ratio, and frame rate.
+6. Verify that the output destination and filename are correct.
+7. Ensure that sufficient free storage space is available at the destination.
+8. Preserve the original source file and avoid unintended overwriting of existing files.
+
+Any differences between the planned configuration and the actual HandBrake settings must be recorded.
+
+### Encoding Execution
+
+After completing the pre-conversion checks, the technician selects Start Encode to initiate the transcoding process.
+
+The operation must be allowed to complete before the output is treated as ready for validation. Encoding time varies according to the source video, encoding parameters, encoder preset, and available hardware resources.
+
+If the process fails or does not complete, the technician should review the application status and Activity Log where appropriate, inspect the source and destination paths, and document the corrective action taken.
+
+### Post-Conversion Validation
+
+After encoding, the technician must locate the generated file and verify that it meets the basic requirements of the task.
+
+The validation procedure includes:
+
+1. Confirming that the output file exists at the configured destination.
+2. Verifying that the output filename and .mp4 extension are correct.
+3. Inspecting the output file size and relevant media properties.
+4. Confirming that the video opens in a compatible media player.
+5. Checking that the visible content and duration are consistent with the intended source.
+6. Recording the final resolution and frame rate where available.
+7. Comparing source and output file sizes when both measurements are available.
+8. Recording unexpected results, errors, or compatibility limitations.
+
+File size reduction must be reported only if it is supported by the measured source and output sizes. Successful encoding alone does not demonstrate a reduction in file size or establish that the output meets every visual quality requirement.
+
+### Evidence Collection and Documentation Standards
+
+Evidence should be organized in the same sequence as the implementation workflow so that the conversion process can be reviewed and reproduced.
+
+Each screenshot should have a descriptive filename and a short explanation of the technical action or configuration it demonstrates.
+
+The evidence documentation should distinguish between:
+
+* **Planned configuration:** the intended settings established before implementation.
+* **Implemented configuration:** the settings actually selected in HandBrake.
+* **Observed result:** the properties and status recorded after encoding.
+* **Validation result:** the checks performed to determine whether the output meets the requirements.
+
+If a step cannot be completed or a property cannot be verified, the limitation must be recorded explicitly rather than replaced with an assumed result.
+
+The following section documents the practical procedure step by step, with screenshots and observations collected from the laboratory environment.
