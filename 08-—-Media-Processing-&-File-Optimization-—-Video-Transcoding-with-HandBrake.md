@@ -307,3 +307,42 @@ The following section documents the practical procedure step by step, with scree
 
 ---
 
+## EV-01 — HandBrake Installation and Application Verification
+
+**Action Performed:** Opened the HandBrake application on the laboratory workstation and verified that the application was available for the video transcoding exercise. The installed version was recorded where available.
+
+**Observed Result:** [Record whether HandBrake launched successfully and document the installed version, if verified.]
+
+**Technical Significance:** This step establishes that the required video transcoding application is available before source selection and encoding configuration begin.
+
+**Evidence Files:**
+
+<img width="858" height="580" alt="01-handbrake-installation" src="https://github.com/user-attachments/assets/e990ba5b-cf9d-489b-87b6-1f89c79aa879" />
+
+---
+
+## EV-02 — Source Video Identification
+
+**Action Performed:** Navigated to the laboratory source directory and identified the original video file before beginning the transcoding process. Opened the file properties to inspect its technical metadata.
+
+**Observed Result:** The source file was identified as `project-video-original.mp4`, an MP4 video file with a displayed size of 245 MB (257,000,000 bytes). The properties window reported a resolution of 1920 × 1080 pixels and a duration of 00:03:45.
+
+**Technical Significance:** Recording the source file's format, size, resolution, and duration establishes a baseline for comparison with the transcoded output. These values help assess whether the conversion preserves the required media characteristics and whether the output file size changes.
+
+**Evidence Files:**
+
+<img width="747" height="440" alt="02-source-video-identification" src="https://github.com/user-attachments/assets/cce00709-20d5-42fd-a82d-d818d85a1e5e" />
+
+---
+
+## EV-03 — Loading the Source Video in HandBrake
+
+**Action Performed:** Opened HandBrake and loaded the source video from the laboratory source directory. Waited for the application to analyze the media and display the available source information and preview.
+
+**Observed Result:** HandBrake displayed the correct source path and video properties, HandBrake correctly analyzed and the settings are validated.
+
+**Technical Significance:** This step confirms that HandBrake can read and analyze the selected media file. Verifying the source before configuring the encoder helps prevent processing the wrong file.
+
+**Evidence Files:**
+
+<img width="858" height="583" alt="03-handbrake-source-loaded" src="https://github.com/user-attachments/assets/fb1b34a5-e806-4cae-a652-ce5ce372bda4" />
