@@ -235,16 +235,16 @@ The implementation is organized into the following stages:
 
 | **Stage** | **Activity** | **Expected Evidence** |
 |:---:|:---:|:---:|
-| 1 | Verify HandBrake installation and launch the application | HandBrake interface and application version where available |
-| 2 | Load the source video using Open Source, File, or the appropriate source-selection option | Source selection interface and loaded source |
-| 3 | Inspect the source video and identify its properties | Source information displayed by HandBrake or the operating system |
-| 4 | Configure the output container in the Summary tab | Summary tab showing MP4 |
-| 5 | Configure the video encoder and quality settings in the Video tab | Video tab showing H.2654 (x264) and Constant Quality RF 22 |
-| 6 | Review resolution and scaling in the Dimensions tab | Dimensions tab showing the configured resolution limit and actual scaled dimensions |
-| 7 | Select the output filename and destination | Destination field showing the intended output path | 
-| 8 | Start encoding and monitor the process | Start Encode action and encoding status or completion evidence |
-| 9 | Locate the resulting output file | Output file visible in the destination directory |
-| 10 | Inspect the output properties and perform a playback check | File properties and evidence of successful playback |
+| **1** | Verify HandBrake installation and launch the application | HandBrake interface and application version where available |
+| **2** | Load the source video using Open Source, File, or the appropriate source-selection option | Source selection interface and loaded source |
+| **3** | Inspect the source video and identify its properties | Source information displayed by HandBrake or the operating system |
+| **4** | Configure the output container in the Summary tab | Summary tab showing MP4 |
+| **5** | Configure the video encoder and quality settings in the Video tab | Video tab showing H.2654 (x264) and Constant Quality RF 22 |
+| **6** | Review resolution and scaling in the Dimensions tab | Dimensions tab showing the configured resolution limit and actual scaled dimensions |
+| **7** | Select the output filename and destination | Destination field showing the intended output path | 
+| **8** | Start encoding and monitor the process | Start Encode action and encoding status or completion evidence |
+| **9** | Locate the resulting output file | Output file visible in the destination directory |
+| **10** | Inspect the output properties and perform a playback check | File properties and evidence of successful playback |
 
 The screenshots must be captured from the actual laboratory environment. Where the interface differs between HandBrake versions or operating systems, the documentation should identify the relevant equivalent control instead of implying that every version uses an identical layout.
 
@@ -304,3 +304,6 @@ The evidence documentation should distinguish between:
 If a step cannot be completed or a property cannot be verified, the limitation must be recorded explicitly rather than replaced with an assumed result.
 
 The following section documents the practical procedure step by step, with screenshots and observations collected from the laboratory environment.
+
+---
+
