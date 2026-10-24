@@ -307,42 +307,125 @@ The following section documents the practical procedure step by step, with scree
 
 ---
 
-## EV-01 — HandBrake Installation and Application Verification
+## EV-01 — HandBrake Installation
 
-**Action Performed:** Opened the HandBrake application on the laboratory workstation and verified that the application was available for the video transcoding exercise. The installed version was recorded where available.
+**Action Performed:** Downloaded HandBrake from the official website at https://handbrake.fr/ and followed the installation instructions for the operating system used in the laboratory. Launched the application after installation.
 
-**Observed Result:** [Record whether HandBrake launched successfully and document the installed version, if verified.]
+**Observed Result:** HandBrake opened and displayed its initial interface, including the source selection options.
 
-**Technical Significance:** This step establishes that the required video transcoding application is available before source selection and encoding configuration begin.
+**Technical Significance:** Installing and verifying HandBrake establishes the availability of the required video transcoding tool for the laboratory exercise.
 
 **Evidence Files:**
 
-<img width="858" height="580" alt="01-handbrake-installation" src="https://github.com/user-attachments/assets/e990ba5b-cf9d-489b-87b6-1f89c79aa879" />
+<img width="858" height="583" alt="01-handbrake-installation" src="https://github.com/user-attachments/assets/b241f6e4-100f-4a08-9303-64790fad9885" />
 
 ---
 
-## EV-02 — Source Video Identification
+## EV-02 — Loading the Source Video
 
-**Action Performed:** Navigated to the laboratory source directory and identified the original video file before beginning the transcoding process. Opened the file properties to inspect its technical metadata.
+**Action Performed:** Opened HandBrake and selected Open Source to browse to the location of the original video file. Selected the video and waited for the application to analyze it.
 
-**Observed Result:** The source file was identified as `project-video-original.mp4`, an MP4 video file with a displayed size of 245 MB (257,000,000 bytes). The properties window reported a resolution of 1920 × 1080 pixels and a duration of 00:03:45.
+**Observed Result:** HandBrake loaded the selected video and displayed the source information and preview, making the media available for configuration.
 
-**Technical Significance:** Recording the source file's format, size, resolution, and duration establishes a baseline for comparison with the transcoded output. These values help assess whether the conversion preserves the required media characteristics and whether the output file size changes.
+**Technical Significance:** Loading the source video confirms that the application can access and analyze the selected media before transcoding settings are applied.
 
 **Evidence Files:**
 
-<img width="747" height="440" alt="02-source-video-identification" src="https://github.com/user-attachments/assets/cce00709-20d5-42fd-a82d-d818d85a1e5e" />
+<img width="858" height="79" alt="02-source-video-loaded" src="https://github.com/user-attachments/assets/a0a43a61-33d6-4b96-844e-543ef6f19d34" />
 
 ---
 
-## EV-03 — Loading the Source Video in HandBrake
+## EV-03 — Selecting the Output Format and Video Encoder
 
-**Action Performed:** Opened HandBrake and loaded the source video from the laboratory source directory. Waited for the application to analyze the media and display the available source information and preview.
+**Action Performed:** Opened the Summary tab and selected MP4 as the output container. Then opened the Video tab and configured H.264 (x264) as the video encoder and Constant Quality RF 22 as the quality setting.
 
-**Observed Result:** HandBrake displayed the correct source path and video properties, HandBrake correctly analyzed and the settings are validated.
+**Observed Result:** The output format was set to MP4, the video encoder was configured as H.264 (x264), and the Constant Quality value was set to RF 22. The frame-rate setting was reviewed according to the intended configuration.
 
-**Technical Significance:** This step confirms that HandBrake can read and analyze the selected media file. Verifying the source before configuring the encoder helps prevent processing the wrong file.
+**Technical Significance:** MP4 provides broad compatibility with common playback platforms, while H.264 offers a practical balance of compatibility and compression. Constant Quality controls the intended visual quality rather than guaranteeing a specific output file size.
 
 **Evidence Files:**
 
-<img width="858" height="583" alt="03-handbrake-source-loaded" src="https://github.com/user-attachments/assets/fb1b34a5-e806-4cae-a652-ce5ce372bda4" />
+<img width="858" height="582" alt="03-output-format-and-video-settings" src="https://github.com/user-attachments/assets/8ba70466-5512-470c-86df-d5bd3694740c" />
+
+<img width="858" height="582" alt="03-output-format-and-video-settings1" src="https://github.com/user-attachments/assets/8da0637b-18a0-4e0a-a0e9-59265cea24f2" />
+
+---
+
+## EV-04 — Adjusting Video Resolution and Dimensions
+
+**Action Performed:** Opened the Dimensions tab and reviewed the Resolution Limit, scaling options, and final output dimensions. Selected 1080p HD as the resolution limit where available and checked the aspect ratio.
+
+**Observed Result:** The resolution limit and final dimensions were displayed in HandBrake. The documented example showed a scaled size of 1280 × 720 with a 16:9 aspect ratio.
+
+**Technical Significance:** Configuring resolution and dimensions helps control output video size and compatibility. Maintaining the correct aspect ratio prevents image distortion, while the selected resolution limit establishes the maximum permitted output dimensions.
+
+**Evidence Files:**
+<img width="858" height="584" alt="04-video-resolution-and-dimensions" src="https://github.com/user-attachments/assets/c3618d70-a269-42fe-8236-dc983e5ce872" />
+
+---
+
+## EV-05 — Starting Video Encoding
+
+**Action Performed:** Reviewed the configured output format, video encoder, quality settings, dimensions, and destination. Selected Start Encode in HandBrake to begin the video conversion process.
+
+**Observed Result:** HandBrake initiated the encoding process and displayed its progress status. The process was monitored until the application reported its final state.
+
+**Technical Significance:** Starting the encoding process applies the selected transcoding configuration to the source media. Monitoring the process helps determine whether the operation completes successfully or requires troubleshooting.
+
+**Evidence Files:**
+
+<img width="858" height="78" alt="05-starting-video-encoding" src="https://github.com/user-attachments/assets/8c49b9f4-7c4a-4cf1-842a-5ca9376b6887" />
+
+---
+
+## EV-06 — Saving and Verifying the Converted Video
+
+**Action Performed:** Located the generated video in the destination specified in HandBrake. Inspected the output file and opened it in a media player to verify playback.
+
+**Observed Result:** The converted video was located in the configured output directory. Its filename, format, and file size were inspected, and playback was tested to determine whether the video opened and played correctly.
+
+**Technical Significance:** Verifying the output file confirms that the generated artifact is available for further use. Inspecting its properties and testing playback help assess the outcome of the transcoding process beyond simply confirming that a file exists.
+
+---
+
+## 🛠️ Troubleshooting
+
+During the video transcoding and media optimization process, several points required attention to ensure a reliable conversion workflow:
+
+* **Source Video Loading:** Verified that the original video file was selected and loaded correctly in HandBrake before configuring the conversion.
+* **Output Format and Encoder Configuration:** Selected the MP4 container and H.264 (x264) video encoder. Constant Quality was configured to RF 22 to balance visual quality and file size.
+* **Resolution and Dimensions:** Reviewed the output resolution and dimensions to ensure that the video settings matched the intended optimization requirements.
+* **Encoding Process:** Monitored the encoding process to identify potential errors or interruptions before completion.
+* **Output File Verification:** Checked the destination path and verified the converted file's properties and playback to confirm that the output was accessible and usable.
+
+These checks help prevent common issues such as incorrect source selection, unsuitable output settings, incomplete encoding, and difficulty locating the converted file.
+
+---
+
+## 🧠 Lessons Learned
+
+* **Validate the Source Before Processing:** Confirming the correct input file helps prevent processing the wrong media asset.
+* **Understand Encoding Settings:** The MP4 container, H.264 encoder, and RF 22 quality setting provide a practical starting point for balancing compatibility, quality, and file size.
+* **Review Resolution Requirements:** Reducing resolution can decrease file size, but the output dimensions should be selected according to the intended use.
+* **Monitor Long-Running Tasks:** Observing the encoding process helps identify interruptions and confirm when processing has finished.
+* **Verify the Final Output:** Checking file properties and testing playback are important steps in validating a successful media conversion.
+* **Maintain Evidence-Based Documentation:** Screenshots of installation, configuration, encoding, and verification provide a clear record of the workflow and support technical reporting.
+
+---
+
+## ✅ Final Result
+
+The lab documented a complete HandBrake video transcoding workflow, from installing the application and loading the source video to configuring the output, starting the encoding process, and verifying the resulting file.
+
+The six evidence items provide a structured record of the main stages:
+
+1. HandBrake installation.
+2. Source video loading.
+3. Output format and video encoder configuration.
+4. Resolution and dimension settings.
+5. Encoding initiation.
+6. Output file saving and verification.
+
+This exercise demonstrates practical skills in media conversion, application configuration, file management, and output validation—tasks relevant to IT support and system administration.
+
+The final converted file should be considered verified only after the evidence confirms that encoding completed successfully, the file exists at the selected destination, and playback works as expected.
