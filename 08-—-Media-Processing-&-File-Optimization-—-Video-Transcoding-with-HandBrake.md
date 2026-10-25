@@ -44,7 +44,7 @@ This case study represents a simulated enterprise IT support assignment created 
 * **Assigned Analyst:** Rafael Ribeiro
 * **Role:** IT Support & Systems Administrator
 * **Assignment Type:** Video Format Conversion and Media Compatibility
-* **Ticket Reference:** `ST-808014`
+* **Ticket Reference:** `SR-808014`
 * **Priority:** Normal
 
 ### Assignment Description
@@ -278,11 +278,11 @@ A reduction in file size should be reported only when source and output measurem
 
 ## EV-05 — Starting Video Encoding
 
-**Action Performed:** Reviewed the configured output format, video encoder, quality settings, dimensions, and destination. Selected Start Encode in HandBrake to begin the video conversion process.
+**Action Performed:** Initiated the video encoding process by selecting the encoding control in HandBrake after reviewing the output configuration.
 
-**Observed Result:** HandBrake initiated the encoding process and displayed its progress status. The process was monitored until the application reported its final state.
+**Observed Result:** HandBrake started the encoding workflow and displayed the process status. This evidence documents the initiation of encoding; successful completion is verified separately during the final output validation stage.
 
-**Technical Significance:** Starting the encoding process applies the selected transcoding configuration to the source media. Monitoring the process helps determine whether the operation completes successfully or requires troubleshooting.
+**Technical Significance:** Initiating the encoding process executes the configured transcoding operation. Monitoring the process status helps identify potential interruptions or errors and determine when the output is ready for verification.
 
 **Evidence Files:**
 
